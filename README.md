@@ -1,7 +1,7 @@
 # 판다마켓
 
 중고거래 플랫폼  
-배포: <a href="https://sprint.boolean.kr/" target="_blank">https://sprint.boolean.kr/</a>
+배포: [https://sprint.boolean.kr/](https://sprint.boolean.kr/)
 
 ---
 
