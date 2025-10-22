@@ -1,0 +1,242 @@
+/*
+==============================
+  기본 초기화 및 공통 변수
+==============================
+*/
+@import url("./reset.css");
+@import url("./font.css");
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  font-family: "Pretendard Variable", sans-serif;
+}
+
+/* 최소 20px ~ 최대 200px, 화면 비율로 자동 확장 */
+:root {
+  --side-space: clamp(20px, 10vw, 200px);
+  --max-width: 1920px;
+  --color-primary: #3692ff;
+  --color-hero-bg: #cfe5ff;
+  --color-footer-bg: #111827;
+}
+
+/*
+==============================
+  레이아웃 스타일
+==============================
+*/
+.container {
+  width: 100%;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 var(--side-space);
+  box-sizing: border-box;
+}
+
+/*
+==============================
+  헤더 스타일
+==============================
+*/
+#header {
+  position: sticky;
+  top: 0;
+  left: 0;
+  padding: clamp(9px, 0.83vw, 16px) 0;
+  background-color: #fff;
+  box-shadow: 0 0 10px 0 rgba(0, 0, 0, 0.1);
+  z-index: 100;
+}
+
+#header > .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+#header .logo > a {
+  display: flex;
+  align-items: center;
+  font-family: "ROKAFSans";
+  font-weight: 700;
+  font-size: clamp(16px, 1.25vw, 24px);
+  color: var(--color-primary);
+  gap: 12px;
+}
+
+#header .nav > a.login-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 23px;
+  background-color: var(--color-primary);
+  color: #fff;
+  border-radius: 8px;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+/*
+==============================
+  본문 스타일
+==============================
+*/
+
+/* 배너 스타일 */
+#main .banner {
+  background-color: var(--color-hero-bg);
+}
+
+#main .banner .container {
+  display: grid;
+  padding-top: clamp(50px, 10vw, 200px);
+  grid-template-columns: auto auto;
+  gap: 20px;
+  justify-content: center;
+  justify-items: center;
+}
+
+#main .banner .container > .banner-text {
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: end;
+
+  font-weight: bold;
+  font-size: clamp(28px, 2.083vw, 40px);
+  line-height: 1.4;
+  gap: 20px;
+  padding-bottom: clamp(20px, 5vw, 100px);
+}
+
+#main .banner .container > .banner-text > a {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  font-size: clamp(14px, 1.042vw, 16px);
+  padding: clamp(8px, 0.83vw, 16px) clamp(12px, 1.5vw, 32px);
+  background-color: var(--color-primary);
+  color: #fff;
+  border-radius: 40px;
+  box-sizing: border-box;
+}
+
+#main .banner .container > .banner-image {
+  display: inline-flex;
+  align-items: end;
+}
+
+#main .banner .container > .banner-image > img {
+  max-width: 100%;
+}
+
+/* 기능 섹션 스타일 */
+#main .features {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+#main .features > .feature-section {
+  padding: clamp(50px, 7.2vw, 138px) clamp(50px, 20vw, 450px);
+}
+
+#main .features > .feature-section > .container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+#main .features > .feature-section .card {
+  display: flex;
+}
+
+#main .features > .feature-section.reverse .card {
+  flex-direction: row-reverse;
+}
+
+#main .features > .feature-section .card > .card-image {
+  flex: 0 0 55%;
+}
+
+#main .features > .feature-section .card > .card-image > img {
+  width: 100%;
+}
+
+#main .features > .feature-section .card > .card-text {
+  flex: 0 0 45%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: start;
+  gap: clamp(12px, 1.5vw, 20px);
+  text-align: left;
+  background-color: #FCFCFC;
+  box-sizing: border-box;
+  padding-left: clamp(20px, 3.33vw, 64px);
+  padding-right: 5px;
+}
+
+#main .features > .feature-section.reverse .card > .card-text {
+  padding-left: 5px;
+  padding-right: clamp(20px, 3.33vw, 64px);
+  align-items: end;
+  text-align: right;
+}
+
+#main .features > .feature-section .card > .card-text > .card-title {
+  font-size: clamp(14px, 0.938vw,18px);
+  color: var(--color-primary);
+}
+
+#main .features > .feature-section .card > .card-text > .card-main-text {
+  font-weight: bold;
+  font-size: clamp(26px, 2.083vw, 40px);
+  color: #374151;
+  line-height: 1.4;
+}
+
+#main .features > .feature-section .card > .card-text > .card-sub-text {
+  line-height: 1.3;
+  font-size: clamp(20px, 1.25vw,24px);
+  color: #374151;
+}
+
+/*
+==============================
+  푸터 스타일
+==============================
+*/
+
+#footer {
+  background-color: var(--color-footer-bg);
+  padding: clamp(9px, 0.83vw, 16px) 0;
+  min-height: 100px;
+  box-sizing: border-box;
+}
+
+#footer > .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+#footer > .container > .copy-right {
+  font-size: clamp(12px, 0.83vw, 16px);
+  color: #9CA3AF;
+}
+
+#footer > .container > .footer-nav {
+  display: flex;
+  font-size: clamp(12px, 0.83vw, 16px);
+  color: #E5E7EB;
+  gap: clamp(12px, 1.6vw, 32px);
+}
+
+#footer > .container > .social-media {
+  display: flex;
+  gap: 10px;
+}
