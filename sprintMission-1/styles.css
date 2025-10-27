@@ -1,0 +1,287 @@
+* {
+  box-sizing: border-box;
+}
+
+.container {
+  width: 100%;
+  max-width: 1920px;
+  margin: 0 auto;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 네브바 */
+.navWrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 70px;
+  max-width: 1120px;
+}
+
+.logo {
+  width: 153px;
+  height: 51px;
+  flex-shrink: 0;
+}
+
+.loginBtn {
+  width: 128px;
+  height: 48px;
+  background-color: var(--primary-100);
+  color: var(--gray-50);
+  border-radius: 8px;
+  flex-shrink: 0;
+  padding: 12px 23px;
+  text-align: center;
+  cursor: pointer;
+}
+
+.loginBtn:hover {
+  background-color: var(--primary-200);
+}
+
+/* 배너 */
+.banner {
+  background-color: #CFE5FF;
+}
+
+.bannerWrap {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  min-height: 540px;
+}
+
+.bannerContents {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.bannerDesc {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  color: var(--gray-700);
+}
+
+.bannerText {
+  margin-bottom: 10%;
+}
+
+.bannerBtn {
+  background-color: var(--primary-100);
+  color: var(--gray-50);
+  border-radius: 9999px;
+  width: 357px;
+  padding: 16px 124px;
+  text-align: center;
+  cursor: pointer;
+  margin-bottom: 20%;
+}
+
+.bannerBtn:hover {
+  background-color: var(--primary-200);
+}
+
+
+.bannerImg img {
+  width: auto;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* 홈 */
+.homeWrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 720px;
+}
+
+.homeContents {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 444px;
+  width: 988px;
+  background-color: #FCFCFC;
+  padding: 0px 25px;
+}
+
+.homeImg {
+  flex: 7;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+}
+
+.homeImg img {
+  width: auto;
+  height: 100%;
+  object-fit: contain;
+}
+
+.homeTextWrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 3;
+  padding: 0 40px;
+  height: 100%;
+}
+
+.homeText {
+  gap: 20px;
+  display: flex;
+  align-items: flex-start;
+  flex-direction: column;
+  justify-content: space-between;
+  color: var(--gray-700);
+}
+
+.keyword {
+  color: var(--primary-100);
+}
+
+.bannerBottom {
+  background-color: #CFE5FF;
+}
+
+/* 푸터 */
+footer {
+  background-color: var(--gray-900);
+}
+
+.footerWrap {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 32px 0px;
+  width: 1120px;
+}
+
+.contentWrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.snsIcon {
+  border: none;
+  color: #fff;
+  font-size: 20px;
+}
+
+
+@media (max-width: 744px) {
+  .container {
+    padding: 0;
+  }
+
+  .navWrap {
+    padding: 0 24px;
+  }
+
+  .bannerWrap {
+    flex-direction: column;
+    justify-content: flex-end;
+    height: 771px;
+  }
+
+  .bannerContents {
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%;
+  }
+
+  .bannerDesc {
+    align-items: center;
+    width: 100%;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .bannerText {
+    text-align: center;
+  }
+
+  .bannerImg {
+    max-width: 100%;
+    justify-content: center;
+    align-items: flex-end;
+  }
+
+  .homeWrap {
+    height: 708px;
+    margin: 52px 0;
+  }
+
+  .homeContents {
+    flex-direction: column;
+    height: 100%;
+    gap: 24px;
+  }
+
+  .homeTextWrap {
+    justify-content: flex-start;
+    width: 100%;
+  }
+
+  section.home:nth-child(3) .homeContents {
+    flex-direction: column-reverse;
+  }
+
+  .footerWrap {
+    padding: 32px 24px 108px;
+    height: 160px;
+  }
+  .bannerDesc{
+    margin-top: 201px;
+  }
+}
+
+@media (max-width: 375px) {
+  .container {
+    padding: 0;
+  }
+
+  .navWrap {
+    padding: 0 16px;
+  }
+
+  .bannerWrap {
+    flex-direction: column;
+    justify-content: flex-end;
+    height: 540px;
+  }
+
+  .bannerContents {
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%;
+  }
+
+  .footerWrap {
+    padding: 32px 16px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 25px;
+  }
+
+  .bannerDesc{
+    margin-top: 121px;
+  }
+
+  .bannerBtn {
+    width: 240px;
+    padding: 11px 71px;
+  }
+}
