@@ -1,0 +1,125 @@
+/* 상단 */
+header {
+  position: sticky;
+  top: 0;
+  background: var(--color-white);
+  z-index: 1;
+}
+
+.gnb {
+  max-width: 1120px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 auto;
+  padding: 10px 0;
+}
+
+.logo {
+  display: inline-block;
+  width: 153px;
+  height: 51px;
+  font-size: 0;
+  background: url(../../img/logo.svg) no-repeat;
+  background-size: cover;
+}
+
+/* 푸터 */
+footer {
+  color: var(--secondary-gray-400);
+  background: var(--secondary-gray-900);
+}
+
+.foot__wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: var(--font-size-base);
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 32px 0 108px;
+}
+
+.foot__link {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+
+.foot__link a {
+  color: var(--secondary-gray-200);
+}
+
+.sns__link {
+  display: flex;
+  gap: 12px;
+}
+
+.sns__link a {
+  font-size: 0;
+  width: 20px;
+  height: 20px;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+.sns__link a.facebook {
+  background-image: url(../../img/ico_facebook.svg);
+}
+
+.sns__link a.twitter {
+  background-image: url(../../img/ico_twitter.svg);
+}
+
+.sns__link a.youtube {
+  background-image: url(../../img/ico_youtube.svg);
+}
+
+.sns__link a.instargram {
+  background-image: url(../../img/ico_instagram.svg);
+}
+
+
+
+
+/* 미디어쿼리 */
+@media (max-width: 1920px) {
+}
+
+/* Tablet (768px이하) */
+@media (max-width: 768px) {
+  .gnb {
+    max-width: 100%;
+    padding: 10px 24px;
+  }
+
+  .foot__wrap {
+    padding: 32px 24px 108px;
+  }
+}
+
+/* Mobile (375px이하) */
+@media (max-width: 375px) {
+  .gnb {
+    padding: 10px 16px;
+  }
+
+  .logo {
+    width: 105px;
+    background-position: right center;
+  }
+
+  .foot__wrap {
+    padding: 32px 16px 108px;
+  }
+
+  .foot__wrap span {
+    position: absolute;
+    top: 76px;
+  }
+}
+
+
+

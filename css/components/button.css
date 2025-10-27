@@ -1,0 +1,69 @@
+/* button.css */
+
+.btn {
+  width: 100%;
+  font-family: 'Pretendard', sans-serif;
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-md);
+  text-align: center;
+  padding: 10px 0;
+}
+
+.btn:hover {
+  background: var(--primary-200);
+}
+
+.btn:active {
+  background: var(--primary-300);
+}
+
+.btn:disabled,
+.btn.disabled {
+  background: var(--secondary-gray-400);
+  pointer-events: none;
+}
+
+.btn__xs {
+  font-size: var(--font-size-base);
+  max-width: 88px;
+  border-radius: var(--border-radius-sm);
+}
+
+.btn__sm {
+  font-size: var(--font-size-base);
+  max-width: 128px;
+  border-radius: var(--border-radius-sm);
+}
+
+.btn__md {
+  font-size: var(--font-size-lg);
+  max-width: 240px;
+  border-radius: var(--border-radius-3xl);
+}
+
+.btn__lg {
+  font-size: var(--font-size-xl);
+  max-width: 357px;
+  border-radius: var(--border-radius-3xl);
+}
+
+.btn__primary {
+  color: var(--secondary-gray-100);
+  background: var(--primary-100);
+}
+
+.btn__outline__primary {
+  color: var(--primary-100);
+  border: 1px solid var(--primary-100);
+  background: var(--color-white);
+}
+
+/* Mobile (375px이하) */
+@media (max-width: 375px) {
+  .btn__lg {
+    font-size: var(--font-size-lg);
+    max-width: 240px;
+    border-radius: var(--border-radius-3xl);
+  }
+}

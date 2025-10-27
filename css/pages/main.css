@@ -1,0 +1,244 @@
+/* main.css */
+
+/* 비주얼 */
+.visual, 
+.foot__visual {
+  position: relative;
+  display: flex;
+  height: 540px;
+  background: #CFE5FF;
+}
+
+.visual .desc {
+  max-width: 1110px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-end;
+  gap: 32px;
+  margin: 0 auto;
+  padding-bottom: 100px;
+}
+
+.visual .desc.item1 {
+  background: url(../../img/visual_item1.png) bottom right no-repeat;
+}
+
+.visual .desc p,
+.foot__visual p {
+  font-size: var(--font-size-5xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--secondary-gray-700);
+}
+
+/* 메인섹션 */
+main#main {
+  display: flex;
+  flex-direction: column;
+  gap: 276px;
+  margin: 138px auto 276px;
+}
+
+.main__section {
+  max-width: 988px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 64px;
+  margin: 0 auto;
+  padding: 0;
+  background: #FCFCFC;
+}
+
+.main__section:nth-child(2n) {
+  flex-direction: row-reverse;
+  text-align: right;
+}
+
+.main__section .desc {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  color: var(--secondary-gray-700);
+}
+
+.main__section .desc span {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bolder);
+  color: var(--primary-100);
+}
+
+.main__section .desc strong {
+  font-size: var(--font-size-5xl);
+  font-weight: var(--font-weight-bold);
+  margin-bottom: 12px;
+}
+
+.main__section .desc p {
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-xs);
+}
+
+/* 푸터 비주얼 */
+.foot__visual p {
+  max-width: 1110px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 32px;
+  margin: 0 auto;
+  background: url(../../img/fVisual.png) right bottom no-repeat;
+}
+
+/* 추후 삭제예정 */
+.sub {
+  min-height: calc(100vh - 230px);
+  text-align: center;
+  padding: 60px 0;
+}
+
+
+
+
+/* 미디어쿼리 */
+@media (max-width: 1920px) {
+}
+
+/* Tablet (768px이하) */
+@media (max-width: 768px) {
+  .visual {
+    height: 80vh;
+    max-height: 770px;
+  }
+
+  .visual .desc {
+    justify-content: flex-start;
+    align-items: center;
+    text-align: center;
+    padding: 8vh 0 0;
+  }
+
+  .visual .desc.item1 {
+    background-position: center bottom;
+    background-size: 100% auto;
+  }
+
+  .visual .desc p br,
+  .main__section .desc strong br {
+    display: none;
+  }
+
+  main#main {
+    gap: 52px;
+    margin: 24px auto 56px;
+  }
+
+  .main__section {
+    width: calc(100% - 48px);
+    align-items: start;
+    flex-direction: column !important;
+    gap: 24px;
+  }
+
+  .main__section .desc {
+    width: 100%;
+    gap: 16px;
+  }
+
+  .main__section .desc span {
+    font-weight: var(--font-weight-bold);
+  }
+
+  .main__section .desc strong {
+    font-size: var(--font-size-3xl);
+    margin-bottom: 8px;
+  }
+
+  .main__section .desc p {
+    font-size: var(--font-size-lg);
+  }
+
+  .main__section img {
+    width: 100%;
+    border-radius: var(--border-radius-md);
+  }
+
+  .foot__visual {
+    height: 80vh;
+    max-height: 920px;
+  }
+
+  .foot__visual p {
+    text-align: center;
+    justify-content: start;
+    margin-top: 15vh;
+  }
+
+}
+
+/* Mobile (375px이하) */
+@media (max-width: 375px) {
+  .visual,
+  .foot__visual {
+    max-height: 540px;
+  }
+
+  .visual .desc {
+    padding-top: 3vh;
+  }
+
+  .visual .desc.item1 {
+    background-size: 120% auto;
+    background-position: center bottom;
+  }
+
+  .visual .desc p {
+    font-size: var(--font-size-3xl);
+    line-height: var(--line-height-sm);
+  }
+
+  .visual .desc p br {
+    display: inline-block;
+  }
+
+  main#main {
+    gap: 40px;
+    margin: 52px auto 83px;
+  }
+
+  .main__section {
+    width: calc(100% - 30px);
+    margin: 0 auto;
+  }
+
+  .main__section .desc {
+    gap: 8px;
+  }
+
+  .main__section .desc span {
+    font-size: var(--font-size-base);
+    line-height: var(--line-height-md);
+  }
+
+  .main__section .desc strong {
+    font-size: var(--font-size-2xl);
+  }
+
+  .main__section .desc p {
+    font-size: var(--font-size-base);
+    line-height: var(--line-height-md);
+  }
+
+  .foot__visual p {
+    font-size: var(--font-size-3xl);
+    line-height: var(--line-height-sm);
+    margin-top: 8vh;
+    background-size: 100% auto;
+    background-position: center bottom;
+  }
+
+}
+
