@@ -66,19 +66,19 @@ footer {
 }
 
 .sns__link a.facebook {
-  background-image: url(../../img/ico_facebook.svg);
+  background-image: url(../../img/icon/ico_facebook.svg);
 }
 
 .sns__link a.twitter {
-  background-image: url(../../img/ico_twitter.svg);
+  background-image: url(../../img/icon/ico_twitter.svg);
 }
 
 .sns__link a.youtube {
-  background-image: url(../../img/ico_youtube.svg);
+  background-image: url(../../img/icon/ico_youtube.svg);
 }
 
 .sns__link a.instargram {
-  background-image: url(../../img/ico_instagram.svg);
+  background-image: url(../../img/icon/ico_instagram.svg);
 }
 
 
