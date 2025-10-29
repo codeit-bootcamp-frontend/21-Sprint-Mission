@@ -1,0 +1,109 @@
+* {
+  padding: 0;
+  margin: 0;
+  border: none;
+}
+
+body {
+  font-size: 14px;
+  font-weight: 500;
+  font-family: 'Pretendard', sans-serif;
+}
+
+
+
+img {
+  display: block;
+  margin: 0 auto 40px;
+}
+
+.login-wrapper{
+  display: block;
+  margin: 280px auto; 
+  width: 640px;
+  height: 520px;
+  box-sizing: border-box;
+  margin-bottom: 24px;
+}
+
+.signup-wrapper {
+  display: block;
+  margin: 280px auto; 
+  margin-bottom: 280px;
+  width: 640px;
+  height: 759px;
+  box-sizing: border-box;
+  margin-bottom: 24px;
+}
+
+.login-wrapper > a {
+  margin-bottom: 20px;
+}
+
+#login-form > h3 {
+  font-size: 18px;
+  font-weight: 700;
+  color: #1F2937;
+  margin-bottom: 16px;
+}
+
+#signup-form > h3 {
+  font-size: 18px;
+  font-weight: 700;
+  color: #1F2937;
+  margin-bottom: 16px;
+}
+
+#login-form > input {
+  width: 640px;
+  height: 56px;
+  padding: 15px 22.5px;
+  box-sizing: border-box;
+  margin-bottom: 24px;
+  border-radius: 12px;
+  background-color: #f3f4f6;
+}
+
+#signup-form > input {
+  width: 100%;
+  height: 56px;
+  padding: 15px 22.5px;
+  box-sizing: border-box;
+  margin-bottom: 24px;
+  border-radius: 12px;
+  background-color: #f3f4f6;
+}
+
+#login-form > input ::placeholder {
+  color: #d2d2d2;
+  font-size: 16px;
+  font-weight: 400;
+}
+
+#signup-form > input ::placeholder {
+  color: #d2d2d2;
+  font-size: 16px;
+  font-weight: 400;
+}
+
+#login-form > input[type="submit"]{
+    color: #fff;
+    font-size: 20px;
+    background-color: #3692ff;
+    display:block ;
+    margin: 16px auto;
+    border-radius: 9999px;
+}
+
+#signup-form > input[type="submit"]{
+    color: #fff;
+    font-size: 20px;
+    background-color: #3692ff;
+    display:block ;
+    margin: 16px auto;
+    border-radius: 9999px;
+}
+
+p {
+  text-align: center;
+}

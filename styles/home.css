@@ -43,10 +43,12 @@ header {
 
 footer {
   background-color: #111827;
+  color: #9ca3af;
   display: flex;
   justify-content: space-between;
   align-items: center;
   padding: 32px 200px 108px 200px;
+  font-size: 16px;
 }
 
 #footerMenu {
@@ -95,7 +97,7 @@ h1 {
   pointer-events: none;
 }
 
-.pill-btn {
+.pill-button {
   font-size: 20px;
   font-weight: 700;
   border-radius: 999px;
@@ -114,7 +116,7 @@ h1 {
 }
 
 #hero {
-  background-image: url("images/home/Img_home_top.png");
+  background-image: url("../images/home/Img_home_top.png");
 }
 
 #features {
@@ -122,7 +124,7 @@ h1 {
 }
 
 #bottomBanner {
-  background-image: url("images/home/Img_home_bottom.png");
+  background-image: url("../images/home/Img_home_bottom.png");
 }
 
 #loginLinkButton {
