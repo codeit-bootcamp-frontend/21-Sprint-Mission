@@ -2,29 +2,27 @@
   box-sizing: border-box;
 }
 
-.container {
-  width: 100%;
-  max-width: 1920px;
-  margin: 0 auto;
-  box-sizing: border-box;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+/* 네브바 */
+nav{
+  padding: 9.5px 400px;
+  height: 70px;
 }
 
-/* 네브바 */
 .navWrap {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: 70px;
-  max-width: 1120px;
+
 }
 
 .logo {
   width: 153px;
   height: 51px;
   flex-shrink: 0;
+  background-image: url(../img/logo_lg.png);
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-position: center;
 }
 
 .loginBtn {
@@ -51,14 +49,18 @@
 .bannerWrap {
   display: flex;
   align-items: flex-end;
-  justify-content: center;
+  justify-content: space-between;
   min-height: 540px;
+  padding: 0 400px;
+  position: relative;
 }
 
 .bannerContents {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  width: 100%;
+
 }
 
 .bannerDesc {
@@ -67,6 +69,12 @@
   align-items: flex-start;
   justify-content: space-between;
   color: var(--gray-700);
+  z-index: 1;
+  width: 295px;
+  white-space: nowrap;
+}
+.bannerDescBottom{
+  margin-bottom: 172px;
 }
 
 .bannerText {
@@ -78,10 +86,10 @@
   color: var(--gray-50);
   border-radius: 9999px;
   width: 357px;
-  padding: 16px 124px;
+  padding: 12px 124px;
   text-align: center;
   cursor: pointer;
-  margin-bottom: 20%;
+  margin-bottom: 100px;
 }
 
 .bannerBtn:hover {
@@ -89,12 +97,21 @@
 }
 
 
-.bannerImg img {
-  width: auto;
-  height: 100%;
-  object-fit: contain;
-}
+.bannerImg {
+  max-height: 100%;
+  position: absolute;
+  bottom: 0;
+  right: 400px;
+  }
 
+@media (max-width: 1555px){
+    .d-none{
+      display: none;
+    }
+  .bannerImg{
+    margin-left: 400px;
+  }
+}
 /* 홈 */
 .homeWrap {
   display: flex;
@@ -156,6 +173,7 @@
 /* 푸터 */
 footer {
   background-color: var(--gray-900);
+  padding: 0 400px;
 }
 
 .footerWrap {
@@ -163,14 +181,14 @@ footer {
   align-items: flex-start;
   justify-content: space-between;
   padding: 32px 0px;
-  width: 1120px;
 }
 
 .contentWrap {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 20px;
+  gap: 10px;
+  flex-shrink: 0;
 }
 
 .snsIcon {
@@ -185,14 +203,15 @@ footer {
     padding: 0;
   }
 
-  .navWrap {
-    padding: 0 24px;
+  nav {
+    padding: 10px 24px 9px;
   }
 
   .bannerWrap {
     flex-direction: column;
     justify-content: flex-end;
     height: 771px;
+    padding: 0;
   }
 
   .bannerContents {
@@ -213,9 +232,11 @@ footer {
   }
 
   .bannerImg {
-    max-width: 100%;
+    width: 100%;
+    margin: 0;
+    right: 0;
+    display: flex;
     justify-content: center;
-    align-items: flex-end;
   }
 
   .homeWrap {
@@ -227,15 +248,32 @@ footer {
     flex-direction: column;
     height: 100%;
     gap: 24px;
+    background-color: #fff;
   }
 
   .homeTextWrap {
     justify-content: flex-start;
     width: 100%;
+    padding: 0 24px;
+  }
+  .placeLeftColumn{
+    align-items: flex-end;
   }
 
-  section.home:nth-child(3) .homeContents {
+  .placeLeft{
+    justify-content: flex-end;
+    width: 100%;
+  }
+
+  .flexReverse{
     flex-direction: column-reverse;
+  }
+
+  .textR{
+    text-align: end;
+  }
+  footer{
+    padding: 0;
   }
 
   .footerWrap {
@@ -252,10 +290,13 @@ footer {
     padding: 0;
   }
 
-  .navWrap {
-    padding: 0 16px;
+  nav {
+    padding: 10px 16px 9px;
   }
-
+  .logo{
+    width: 103px;
+    background-image: url(../img/text_logo.png);
+  }
   .bannerWrap {
     flex-direction: column;
     justify-content: flex-end;
@@ -267,14 +308,18 @@ footer {
     justify-content: space-between;
     height: 100%;
   }
-
-  .footerWrap {
-    padding: 32px 16px;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 25px;
+  footer{
+    padding: 32px 16px 65px ;
   }
+  .footerWrap {
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 20px;
+  }
+
+  .homeTextWrap{
+    padding: 0 15px;}
 
   .bannerDesc{
     margin-top: 121px;
@@ -283,5 +328,14 @@ footer {
   .bannerBtn {
     width: 240px;
     padding: 11px 71px;
+  }
+  .item1{
+    order: 2;
+  }
+  .item2{
+    order: 1;
+  }
+  .d-none{
+    display:  inline-block;
   }
 }

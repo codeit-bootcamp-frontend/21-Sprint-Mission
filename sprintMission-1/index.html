@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="stylesheet" href="reset.css">
-  <link rel="stylesheet" href="design-system.css">
-  <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.8/dist/web/static/pretendard.css" />
+  <link rel="stylesheet" href="./styles/reset.css">
+  <link rel="stylesheet" href="./styles/design-system.css">
+  <link rel="stylesheet" href="./styles/styles.css">
+  <link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.8/dist/web/static/pretendard.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Abhaya+Libre:wght@800&family=Nanum+Gothic:wght@400;700&family=Noto+Sans+KR:wght@100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet"> 
@@ -16,8 +16,8 @@
 <body>
   <header>
     <nav>
-      <div class="container navWrap">
-        <a href="/" class="logo"><img src="./img/logo_lg.png" alt=""></a>
+      <div class="navWrap">
+        <a href="/" class="logo"></a>
         <a href="/login" class="loginBtn text-lg-bold">로그인</a>
       </div>
     </nav>
@@ -25,15 +25,15 @@
 
   <main>
     <section class="banner">
-      <div class="container bannerWrap">
+      <div class="bannerWrap">
         <div class="bannerContents">
           <div class="bannerDesc">
-            <h2 class="bannerText text-3xl-bold">일상의 모든 물건을 <br>거래해 보세요</h2>
+            <h1 class="bannerText text-3xl-bold">일상의 모든 물건을 <br class="d-none">거래해 보세요</h1>
             <a href="/items" class="bannerBtn text-lg-bold">구경하러 가기</a>
           </div>
-          <div class="bannerImg">
-            <img src="./img/Img_home_top.png" alt="">
-          </div>
+        </div>
+        <div class="bannerImg">
+          <img src="./img/Img_home_top.png" alt="">
         </div>
       </div>
     </section>
@@ -47,7 +47,7 @@
           <div class="homeTextWrap">
             <div class="homeText">
               <p class="keyword text-sm-semibold">Hot Item</p>
-              <h2 class="homeTextTitle text-3xl-semibold">인기 상품을<br>확인해보세요</h2>
+              <h2 class="homeTextTitle text-3xl-semibold ">인기 상품을<br>확인해보세요</h2>
               <p class="homeTextDesc text-lg-medium">가장 HOT한 중고거래 물품을<br>판다 마켓에서 확인해 보세요</p>
             </div>
           </div>
@@ -55,14 +55,14 @@
       </div>
     </section>
 
-    <section class="home">
+    <section class="home flexReverse">
       <div class="homeWrap">
-        <div class="homeContents">
-          <div class="homeTextWrap">
-            <div class="homeText">
-              <p class="keyword text-sm-semibold">Research</p>
-              <h2 class="homeTextTitle text-3xl-semibold">새로운 상품을<br>발견해보세요</h2>
-              <p class="homeTextDesc text-lg-medium">따끈한 중고거래 아이템이<br>매일 업데이트됩니다</p>
+        <div class="homeContents flexReverse">
+          <div class="homeTextWrap placeLeft">
+            <div class="homeText placeLeftColumn">
+              <p class="keyword text-sm-semibold">Search</p>
+              <h2 class="homeTextTitle text-3xl-semibold textR">구매를 원하는<br>상품을 검색하세요</h2>
+              <p class="homeTextDesc text-lg-medium textR">구매하고 싶은 물품은 검색해서<br>쉽게 찾아보세요</p>
             </div>
           </div>
           <div class="homeImg">
@@ -93,7 +93,7 @@
       <div class="container">
         <div class="bannerWrap">
           <div class="bannerContents">
-            <div class="bannerDesc text-3xl-bold">믿을 수 있는 <br>판다마켓 중고 거래</div>
+            <div class="bannerDesc bannerDescBottom text-3xl-bold">믿을 수 있는 <br class="d-none">판다마켓 중고 거래</div>
             <div class="bannerImg"><img src="./img/Img_home_bottom.png" alt=""></div>
           </div>
         </div>
@@ -104,16 +104,16 @@
   <footer>
     <div class="container">
     <div class="footerWrap text-lg-regular">
-      <p style="color: var(--gray-400);">@codeit - 2024</p>
-      <div class="contentWrap">
+      <p style="color: var(--gray-400); flex-shrink: 0;" class="item1">@codeit - 2024</p>
+      <div class="contentWrap item2">
         <a href="/privacy" style="color: var(--gray-200);">Privacy Policy</a>
         <a href="/faq" style="color: var(--gray-200);">FAQ</a>
       </div>
-      <div class="contentWrap">
-        <a class="snsIcon" href="https://www.facebook.com/"><i class="fa-brands fa-facebook"></i></a>
-        <a class="snsIcon" href="https://www.x.com/"><i class="fa-brands fa-twitter"></i></a>
-        <a class="snsIcon" href="https://www.youtube.com"><i class="fa-brands fa-youtube"></i></a>
-        <a class="snsIcon" href="https://www.instagram.com/"><i class="fa-brands fa-square-instagram"></i></a>
+      <div class="contentWrap item2">
+        <a class="snsIcon" href="https://www.facebook.com/" target="_blank"><i class="fa-brands fa-facebook"></i></a>
+        <a class="snsIcon" href="https://www.x.com/" target="_blank"><i class="fa-brands fa-twitter"></i></a>
+        <a class="snsIcon" href="https://www.youtube.com" target="_blank"><i class="fa-brands fa-youtube"></i></a>
+        <a class="snsIcon" href="https://www.instagram.com/" target="_blank"><i class="fa-brands fa-square-instagram"></i></a>
       </div>
     </div>
     </div>
