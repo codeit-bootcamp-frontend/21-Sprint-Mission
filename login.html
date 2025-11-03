@@ -1,0 +1,56 @@
+ <!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <link rel="stylesheet" href="style.css">
+        <!-- Pretendard 폰트설정 -->
+        <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.8/dist/web/static/pretendard.css" />
+        <title>판다마켓</title>
+    </head>
+    <body>
+        <main class="user_auth_page">
+            <a href="./" class="user_auth_logo"></a>
+            <div class="user_auth_box">
+                <form action="" id="form_login" name="form_login">
+                    <div class="input_user_info">
+                        <label for="userEmail">이메일</label>
+                            <input type="email" id="userEmail" placeholder="이메일을 입력해주세요" required>
+                    </div>
+                    <div class="input_user_info">
+                        <label for="userPwd">비밀번호</label>
+                            <div class="input_pwd">
+                            <input type="password" id="userPwd" placeholder="비밀번호를 입력해주세요" required>
+                            <button type="button" class="view_btn"></button>
+                            </div>
+                    </div>
+            </div>
+
+            <div class="user_login_btn">
+                <button type="submit" class="login_btn">로그인</button>
+            </div>
+
+            <div class="user_easy_login">
+                간편 로그인하기
+                    <div class="user_easy_icons">
+                        <a href="https://google.com" target="_blank" class="easy_icons_google"></a>
+                        <a href="https://kakao.com" target="_blank" class="easy_icons_kakao"></a>
+                    </div>
+            </div>
+            </form>
+            <div class="first_visit">
+                판다마켓이 처음이신가요? <a href="./signup.html">회원가입</a>
+            </div>
+        </main>
+    </body>
+    <script>
+        const pwdInput = document.getElementById('userPwd');
+        const viewBtn = document.querySelector('.view_btn');
+
+        viewBtn.addEventListener('click', () => {
+            const isPassword = pwdInput.type === 'password';
+            pwdInput.type = isPassword ? 'text' : 'password';
+            viewBtn.classList.toggle('on', isPassword);
+            });
+    </script>
+
+</html>

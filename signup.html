@@ -1,0 +1,72 @@
+ <!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <link rel="stylesheet" href="style.css">
+        <!-- Pretendard 폰트설정 -->
+        <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.8/dist/web/static/pretendard.css" />
+        <title>판다마켓</title>
+    </head>
+    <body>
+        <main class="user_auth_page">
+            <a href="/" class="user_auth_logo"></a>
+            <div class="user_auth_box">
+                <form action="" id="form_login" name="form_login">
+                    <div class="input_user_info">
+                        <label for="userEmail">이메일</label>
+                            <input type="email" id="userEmail" placeholder="이메일을 입력해주세요" required>
+                    </div>
+                    <div class="input_user_info">
+                        <label for="username">닉네임</label>
+                            <input type="text" id="username" placeholder="닉네임을 입력해주세요" required>
+                    </div>
+                    <div class="input_user_info">
+                        <label for="userPwd">비밀번호</label>
+                            <div class="input_pwd">
+                                <input type="password" id="userPwd" placeholder="비밀번호를 입력해주세요" required>
+                                <button type="button" class="view_btn" data-target="userPwd"></button>
+                            </div>
+                    </div>
+                    <div class="input_user_info">
+                        <label for="userPwd">비밀번호 확인</label>
+                            <div class="input_pwd_check">
+                                <input type="password" id="userPwdCheck" placeholder="비밀번호를 다시 한 번 입력해주세요" required>
+                                <button type="button" class="view_btn_check" data-target="userPwdCheck"></button>
+                            </div>
+                    </div>
+            </div>
+
+            <div class="user_login_btn">
+                <button type="submit" class="login_btn">로그인</button>
+            </div>
+            <div class="user_easy_login">
+                간편 로그인하기
+                    <div class="user_easy_icons">
+                        <a href="https://google.com" target="_blank" class="easy_icons_google"></a>
+                        <a href="https://kakao.com" target="_blank" class="easy_icons_kakao"></a>
+                    </div>
+            </div>
+            </form>
+            <div class="second_visit">
+                이미 회원이신가요? <a href="./login.html">로그인</a>
+            </div>
+        </main>
+        <script> // 비밀번호 버튼용 JS 
+            // .view_btn, .view_btn_check 둘 다 선택
+            const viewButtons = document.querySelectorAll('.view_btn, .view_btn_check');
+
+            viewButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const targetId = button.getAttribute('data-target'); // 연결된 input의 id
+                    const pwdInput = document.getElementById(targetId);
+
+                    if (!pwdInput) return; // 혹시 id를 못 찾을 경우 대비
+
+                    const isPassword = pwdInput.type === 'password';
+                    pwdInput.type = isPassword ? 'text' : 'password';
+                    button.classList.toggle('on', isPassword);
+                });
+            });
+    </script>
+    </body>
+</html>

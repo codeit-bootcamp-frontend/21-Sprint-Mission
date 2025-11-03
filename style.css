@@ -1,0 +1,422 @@
+* {
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: "Pretendard", sans-serif;
+}
+/* header 영역 */
+header {
+    position: sticky;
+    background-color: #FFFFFF;
+    width: 100%;
+    top: 0;
+    height: 70px;
+    border-bottom: 1px solid #DFDFDF;
+}
+.header_gnb {
+    max-width: calc(1920px - 800px);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 0 auto;
+    padding: 10px 0;
+}
+.header_logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 153px;
+    height: 51px;
+    font-weight: 700;
+    font-size: 25.63px;
+    color: #3692ff;
+    text-decoration: none;
+}
+.header_img {
+    width: 40px;
+    height: auto;
+    margin-right: 8px;
+}
+.header_login {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 16px;
+    font-weight: 600;
+    color: #f3f4f5;
+    text-decoration: none;
+    background-color: #3692ff;
+    width: 128px;
+    height: 48px;
+    border-radius: 8px;
+    line-height: 26px;
+}
+/* Banner 상단 */
+.banner_main {
+    background-color: #CFE5FF;
+    width: 100%;
+    height: 340px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-top: 200px;
+}
+.main_view {
+    width: 1110px;
+    height: 340px;
+    background: url('img/Top_view.png') no-repeat 80% bottom / 55%;
+    
+}
+.banner_title {
+    font-weight: 700;
+    font-size: 40px;
+    line-height: 140%;
+    color: #374151;
+    width: 364px;
+    height: 170px;
+}
+.btn_view {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 357px;
+    height: 56px;
+    font-size: 20px;
+    font-weight: 600;
+    color: #f3f4f5;
+    line-height: 32px;
+    border-radius: 40px;
+    background-color: #3692ff;
+    text-decoration: none;
+}
+
+/* section 상중하 */
+.section_top, .section_middle, .section_bottom {
+    max-width: 1920px;
+    height: 720px;
+}
+
+.inner {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    max-width: 988px;
+    padding: 138px 0;
+    margin: 0 auto;
+    gap: 64px;
+}
+
+.section_point {
+    font-family: 'Abhaya Libre';
+    font-weight: 800;
+    font-size: 18px;
+    line-height: 26px;
+    color: #3692ff;
+    margin-bottom: 12px;
+}
+.section_title {
+    font-weight: 700;
+    font-size: 40px;
+    line-height: 140%;
+    color: #374151;
+    margin-bottom: 24px;
+}
+.section_txt {
+    font-weight: 500;
+    font-size: 24px;
+    line-height: 32px;
+    color: #374151;
+}
+
+section img {
+    width: 579px;
+    height: 444px;
+}
+
+/* Banner 하단 */
+.banner_bottom {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #CFE5FF;
+    width: 100%;
+    height: 540px;
+    margin-top: 138px;
+    
+}
+.bottom_view {
+    display: flex;
+    align-items: center;
+    width: 1110px;
+    height: 397px;
+    background: url('./img/Bottom_view.png') no-repeat 80% bottom / 55%;
+    margin-top: 143px;
+}
+.bottom_view .banner_title {
+    width: 295px;
+    height: 172px;
+    margin: 112.5px 69px;
+}
+
+/* footer 영역 */
+footer {
+    background-color: #111827;
+    max-width: 1920px;
+    height: 160px;
+}
+.tail {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 1120px;
+    height: 20px;
+    padding: 32px 400px;
+}
+.copyright {
+    font-weight: 400;
+    font-size: 16px;
+    color: #9ca3af;
+    width: 112px;
+    height: 19px;
+}
+
+.link_box {
+    display: flex;
+    justify-content: space-between;
+    gap: 30px;
+    width: 159px;
+    font-weight: 400;
+    font-size: 16px;
+}
+
+.link_box a {
+    text-decoration: none;
+    color: #e5e7eb;
+}
+
+.icon_box {
+    display: flex;
+    gap: 12px;
+}
+footer .icon_box a.facebook {
+    background-image: url('./img/footer/ic_facebook.svg');
+}
+footer .icon_box a.twitter {
+    background-image: url('./img/footer/ic_twitter.svg');
+}
+footer .icon_box a.insta {
+    background-image: url('./img/footer/ic_instagram.svg');
+}
+footer .icon_box a.youtube {
+    background-image: url('./img/footer/ic_youtube.svg');
+}
+
+footer .icon_box a{
+    width: 20px;
+    height: 20px;
+    background-repeat: no-repeat;
+    background-size: contain;
+    background-position: center;
+}
+/* 반응형 디자인 */
+@media screen and (max-width: 744px) {
+    .banner_main {
+        padding-top: 40px;
+    }
+    .main_view {
+        width: 100%;
+        height: auto;
+        background-size: 50%;
+        background-position: bottom right;
+    }
+    .banner_title {
+        font-size: 24px;
+        width: auto;
+        height: auto;
+    }
+    .btn_view {
+        width: 220px;
+        height: 44px;
+        font-size: 15px;
+    }
+    .inner {
+        flex-direction: column;
+        padding: 60px 20px;
+        gap: 32px;
+    }
+    .section_container {
+        font-size: 24px;
+        width: auto;
+        height: auto;
+    }
+    .section img {
+        width: 100%;
+        max-width: 360px;
+        height: auto;
+    }
+    footer {
+        height: auto;
+        padding: 24px 0;
+    }
+    footer .tail {
+        flex-direction: column;
+        align-items: center;
+        padding: 20px;
+        gap: 16px;
+    }
+    footer .link_box {
+        gap: 20px;
+    }
+    footer .icon_box {
+        gap: 8px;
+    }
+}
+/* 로그인 & 회원가입 */
+.user_auth_page {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    min-height: 100vh;
+    height: 618px;
+}
+.user_auth_logo {
+    width: 396px;
+    height: 132px;
+    background: url('./img/login/main_logo.png') no-repeat;
+    margin-bottom: 40px;
+}
+.user_auth_box {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    
+}
+.input_user_info {
+    display: flex;
+    flex-direction: column;
+    font-weight: 700;
+    font-size: 18px;
+    line-height: 26px;
+    color: #1F2937;
+    margin-bottom: 24px;
+}
+.input_user_info input {
+    padding: 0 16px;
+}
+.user_auth_page label {
+    margin-bottom: 16px;
+}
+#userEmail {
+    width: 624px;
+    height: 56px;
+    background-color: #f3f4f6;
+    border: 2px #3182f6;
+    border-radius: 12px;
+    text-align: left;
+}
+
+#userPwd, #userPwdCheck {
+    width: 624px;
+    height: 56px;
+    background-color: #f3f4f6;
+    border: 2px #3182f6;
+    border-radius: 12px;
+    text-align: left;
+}
+.input_user_info .input_pwd,
+.input_user_info .input_pwd_check {
+    position: relative;
+}
+
+.input_user_info .input_pwd .view_btn,
+.input_user_info .input_pwd_check .view_btn_check {
+    position: absolute;
+    top: 50%;
+    right: 24px;
+    width: 24px;
+    height: 24px;
+    transform: translateY(-50%);
+    background-image: url('./img/login/view_btn_off.svg');
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+    cursor: pointer;
+    border: none;
+    background-color: transparent;
+}
+.input_user_info .input_pwd .view_btn.on,
+.input_user_info .input_pwd_check .view_btn_check.on {
+    background-image: url('./img/login/view_btn_on.svg');
+}
+#username {
+    max-width: 624px;
+    height: 56px;
+    background-color: #f3f4f6;
+    border: 2px #3182f6;
+    border-radius: 12px;
+    text-align: left;
+}
+
+.login_btn {
+    width: 640px;
+    height: 56px;
+    font-weight: 600;
+    font-size: 20px;
+    line-height: 32px;
+    text-align: center;
+    color: #f3f4f6;
+    background-color: #3692ff;
+    border-radius: 40px;
+    border: none;
+    cursor: pointer;
+    margin-bottom: 24px;
+}
+
+.user_easy_login {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #e6F2ff;
+    border-radius: 8px;
+    width: 617px;
+    height: 58px;
+    padding: 16px 23px;
+    font-weight: 500;
+    font-size: 16px;
+    line-height: 26px;
+    color: #1F2937;
+    margin-bottom: 24px;
+}
+.user_easy_icons{
+    display: flex;
+    gap: 16px;
+
+}
+.easy_icons_google {
+    background: url('./img/login/google.svg');
+    background-repeat: no-repeat;
+    width: 42px;
+    height: 42px;
+}
+.easy_icons_kakao {
+    background: url('./img/login/kakao.svg');
+    background-repeat: no-repeat;
+    width: 42px;
+    height: 42px;
+}
+
+.first_visit, .second_visit{
+    font-weight: 500;
+    font-size: 14px;
+    line-height: 24px;
+    color: #1f2937;
+}
+
+.user_auth_page .first_visit a, .user_auth_page .second_visit a {
+    line-height: 100%;
+    text-decoration: underline;
+    color: #3692ff;
+}
