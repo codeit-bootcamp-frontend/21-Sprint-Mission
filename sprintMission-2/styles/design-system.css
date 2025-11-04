@@ -1,0 +1,184 @@
+/* COLOR */
+
+:root {
+  /* Primary */
+  --primary-100: #3692ff;
+  --primary-200: #1967d6;
+  --primary-300: #1251aa;
+
+  /* Gray Scale */
+  --gray-900: #111827;
+  --gray-800: #1f2937;
+  --gray-700: #374151;
+  --gray-600: #4b5563;
+  --gray-500: #6b7280;
+  --gray-400: #9ca3af;
+  --gray-200: #e5e7eb;
+  --gray-100: #f3f4f6;
+  --gray-50: #f9fafb;
+
+  /* Error */
+  --error: #f74747;
+}
+
+/* FONT BASE                     */
+body {
+  font-family: "Pretendard", -apple-system, BlinkMacSystemFont, system-ui,
+    Roboto, "Helvetica Neue", "Segoe UI", "Apple SD Gothic Neo", "Noto Sans KR",
+    "Malgun Gothic", sans-serif;
+  color: var(--gray-900);
+}
+
+/* TYPOGRAPHY STYLES             */
+
+
+/* 3XL */
+.text-3xl-bold {
+  font-size: 32px;
+  line-height: 42px;
+  font-weight: 700;
+}
+.text-3xl-semibold {
+  font-size: 32px;
+  line-height: 42px;
+  font-weight: 600;
+}
+
+/* 2XL */
+.text-2xl-bold {
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: 700;
+}
+.text-2xl-semibold {
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: 600;
+}
+.text-2xl-medium {
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: 500;
+}
+.text-2xl-regular {
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: 400;
+}
+
+/* XL */
+.text-xl-bold {
+  font-size: 20px;
+  line-height: 32px;
+  font-weight: 700;
+}
+.text-xl-semibold {
+  font-size: 20px;
+  line-height: 32px;
+  font-weight: 600;
+}
+.text-xl-medium {
+  font-size: 20px;
+  line-height: 32px;
+  font-weight: 500;
+}
+.text-xl-regular {
+  font-size: 20px;
+  line-height: 32px;
+  font-weight: 400;
+}
+
+/* 2LG */
+.text-2lg-bold {
+  font-size: 18px;
+  line-height: 26px;
+  font-weight: 700;
+}
+.text-2lg-semibold {
+  font-size: 18px;
+  line-height: 26px;
+  font-weight: 600;
+}
+.text-2lg-medium {
+  font-size: 18px;
+  line-height: 26px;
+  font-weight: 500;
+}
+.text-2lg-regular {
+  font-size: 18px;
+  line-height: 26px;
+  font-weight: 400;
+}
+
+/* LG */
+.text-lg-bold {
+  font-size: 16px;
+  line-height: 26px;
+  font-weight: 700;
+}
+.text-lg-semibold {
+  font-size: 16px;
+  line-height: 26px;
+  font-weight: 600;
+}
+.text-lg-medium {
+  font-size: 16px;
+  line-height: 26px;
+  font-weight: 500;
+}
+.text-lg-regular {
+  font-size: 16px;
+  line-height: 26px;
+  font-weight: 400;
+}
+
+/* MD */
+.text-md-bold {
+  font-size: 14px;
+  line-height: 24px;
+  font-weight: 700;
+}
+.text-md-semibold {
+  font-size: 14px;
+  line-height: 24px;
+  font-weight: 600;
+}
+.text-md-medium {
+  font-size: 14px;
+  line-height: 24px;
+  font-weight: 500;
+}
+.text-md-regular {
+  font-size: 14px;
+  line-height: 24px;
+  font-weight: 400;
+}
+
+/* SM */
+.text-sm-semibold {
+  font-size: 13px;
+  line-height: 22px;
+  font-weight: 600;
+}
+.text-sm-medium {
+  font-size: 13px;
+  line-height: 22px;
+  font-weight: 500;
+}
+
+/* XS */
+.text-xs-semibold {
+  font-size: 12px;
+  line-height: 18px;
+  font-weight: 600;
+}
+.text-xs-medium {
+  font-size: 12px;
+  line-height: 18px;
+  font-weight: 500;
+}
+.text-xs-regular {
+  font-size: 12px;
+  line-height: 18px;
+  font-weight: 400;
+}

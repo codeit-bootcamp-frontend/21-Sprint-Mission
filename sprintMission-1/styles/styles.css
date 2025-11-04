@@ -198,7 +198,7 @@ footer {
 }
 
 
-@media (max-width: 744px) {
+@media (min-width: 768px) and (max-width: 1199px) {
   .container {
     padding: 0;
   }
@@ -285,7 +285,7 @@ footer {
   }
 }
 
-@media (max-width: 375px) {
+@media (min-width: 375px) and (max-width: 767px) {
   .container {
     padding: 0;
   }
@@ -301,12 +301,65 @@ footer {
     flex-direction: column;
     justify-content: flex-end;
     height: 540px;
+    padding: 0;
   }
 
   .bannerContents {
     flex-direction: column;
     justify-content: space-between;
     height: 100%;
+  }
+  .bannerDesc {
+    margin-top: 121px;
+    align-items: center;
+    width: 100%;
+    justify-content: center;
+    text-align: center;
+  }
+  .bannerText {
+    text-align: center;
+  }
+
+  .bannerImg {
+    width: 100%;
+    margin: 0;
+    right: 0;
+    display: flex;
+    justify-content: center;
+  }
+
+  .homeWrap {
+    height: 708px;
+    margin: 52px 0;
+  }
+
+  .homeContents {
+    flex-direction: column;
+    height: 100%;
+    gap: 24px;
+    background-color: #fff;
+  }
+
+  .homeTextWrap {
+    justify-content: flex-start;
+    width: 100%;
+    padding: 0 24px;
+  }
+  .placeLeftColumn{
+    align-items: flex-end;
+  }
+
+  .placeLeft{
+    justify-content: flex-end;
+    width: 100%;
+  }
+
+  .flexReverse{
+    flex-direction: column-reverse;
+  }
+
+  .textR{
+    text-align: end;
   }
   footer{
     padding: 32px 16px 65px ;
@@ -320,10 +373,6 @@ footer {
 
   .homeTextWrap{
     padding: 0 15px;}
-
-  .bannerDesc{
-    margin-top: 121px;
-  }
 
   .bannerBtn {
     width: 240px;

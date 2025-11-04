@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="./styles/reset.css">
+  <link rel="stylesheet" href="./styles/design-system.css">
+  <link rel="stylesheet" href="./styles/styles.css">
+  <link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.8/dist/web/static/pretendard.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Abhaya+Libre:wght@800&family=Nanum+Gothic:wght@400;700&family=Noto+Sans+KR:wght@100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet"> 
+  <script src="https://kit.fontawesome.com/097e06b627.js" crossorigin="anonymous"></script>
+  <title>판다마켓</title>
+</head>
+<body>
+  <main>
+    <div class="container">
+      <a href="../sprintMission-1/index.html" class="logo">
+        <img src="./img/logo_lg.png" alt="">
+      </a>
+      <form action="./login.html" method="get">
+        <label for="email" class="formContents text-2lg-bold">이메일
+          <div class="inputBox">
+            <input id="email" type="email" name="email" class="loginInput text-lg-regular" placeholder="이메일을 입력해주세요" required>
+          </div>
+        </label>
+        <label for="name" class="formContents text-2lg-bold">닉네임
+          <div class="inputBox">
+            <input id="name" type="text" name="name" class="loginInput text-lg-regular" placeholder="닉네임을 입력해주세요" required>
+          </div>
+        </label>
+        <label for="password"  class="formContents text-2lg-bold">비밀번호
+          <div class="inputBox">
+            <input id="password" type="password" name="password" class="loginInput text-lg-regular" placeholder="비밀번호를 입력해주세요" required>
+            <img src="./img/password-eye-icon.png" alt="">
+          </div>
+        </label>
+        <label for="passwordCheck"  class="formContents text-2lg-bold">비밀번호
+          <div class="inputBox">
+            <input id="passwordCheck" type="password" name="passwordCheck" class="loginInput text-lg-regular" placeholder="비밀번호를 다시 한 번 입력해주세요" required>
+          </div>
+        </label>
+        <button class="submitBtn formContents text-xl-semibold">회원가입</button>
+      </form>
+      <div class="easyLogin">
+      <p class="easyLoginText text-lg-medium">간편 로그인하기</p>
+      <div class="easyLoginIconWrap">
+        <a  class="easyLoginIcon" href="https://www.google.com/"><img src="./img/logo-google.png" alt=""></a>
+        <a  class="easyLoginIcon" href="https://www.kakaocorp.com/page/"><img src="./img/logo-kakaotalk.png" alt=""></a>
+      </div>
+    </div>
+    <p class="text-md-medium">이미 회원이신가요? <a href="./login.html" class="authLink">로그인</a></p>
+    </div>
+  </main>
+</body>
+</html>
