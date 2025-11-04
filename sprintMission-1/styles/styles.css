@@ -295,7 +295,12 @@ footer {
   }
   .logo{
     width: 103px;
+    height: 35px;
     background-image: url(../img/text_logo.png);
+    flex-shrink: 0;
+    background-repeat: no-repeat;
+    background-size: contain;
+    background-position: center;
   }
   .bannerWrap {
     flex-direction: column;
