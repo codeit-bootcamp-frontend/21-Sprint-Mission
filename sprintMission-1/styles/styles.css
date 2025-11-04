@@ -3,6 +3,13 @@
 }
 
 /* 네브바 */
+header{
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 9999;
+  background-color: #fff;
+}
 nav{
   padding: 9.5px 400px;
   height: 70px;
