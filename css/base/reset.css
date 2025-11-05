@@ -52,7 +52,7 @@ table {
 }
 
 
-input, select, textarea {
+select, textarea {
   font-weight: 400;
   font-size: 16px;
   color: #1F2937;
@@ -61,14 +61,12 @@ input, select, textarea {
   background: #F3F4F6;
 }
 
-input::placeholder,
 textarea::placeholder {
   font-size: 16px;
   font-weight: 400;
   color: #9CA3AF;
 }
 
-input:focus,
 select:focus,
 textarea:focus {
   outline: none;

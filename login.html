@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html lang="ko">
   <head>
-    <title>판다 마켓</title>
+    <title>판다 마켓 | 로그인</title>
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="일상의 모든 물건을 거래해 보세요. 판다마켓">
-    <meta property="og:title" content="판다마켓"> <!-- 공유 타이틀 -->
+    <meta property="og:title" content="판다마켓 | 로그인"> <!-- 공유 타이틀 -->
     <meta property="og:url" content="https://panda-market.com"> <!-- 공유 URL -->
     <meta property="og:type" content="website"> <!-- 공유 타입 -->
     <meta property="og:description" content="일상의 모든 물건을 거래해 보세요."> <!-- 공유 설명 -->
@@ -18,8 +18,9 @@
     <link rel="stylesheet" href="./css/base/variables.css" />
     <link rel="stylesheet" href="./css/components/button.css" />
     <link rel="stylesheet" href="./css/components/layout.css" />
+    <link rel="stylesheet" href="./css/components/input.css" />
 
-    <link rel="stylesheet" href="./css/pages/main.css" />
+    <link rel="stylesheet" href="./css/pages/member.css" />
 
     <!-- Pretendard 폰트설정 -->
     <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.8/dist/web/static/pretendard.css" />
@@ -41,8 +42,43 @@
     </header>
 
     <!-- 서브 -->
-    <div class="sub">
-      로그인 페이지
+    <div class="member__section login">
+      <h2><img src="./img/logo.svg" alt="판다마켓" /></h2>
+
+      <form id="" name="" action="" method="">
+        <div class="input__box">
+          <div>
+            <label for="user_email">이메일</label>
+            <input type="email" id="user_email" name="user_email" placeholder="이메일을 입력해주세요" />
+          </div>
+          <div class="input__feedback">잘못된 이메일입니다.</div>
+        </div>
+
+        <div class="input__box">
+          <div>
+            <label for="user_password">비밀번호</label>
+            <div class="password__box">
+              <input type="password" id="user_password" name="user_password" placeholder="비밀번호를 입력해주세요" />
+              <button class="password__view"></button>
+            </div>
+          </div>
+          <div class="input__feedback">비밀번호가 일치하지 않습니다.</div>
+        </div>
+
+        <button type="submit" class="btn btn__full btn__primary">로그인</button>
+
+        <div class="sns__login">
+          <p>간편 로그인하기</p>
+          <ul>
+            <li class="google"><a href="https://www.google.com/" target="_blank" rel=“noopener noreferrer” title="구글 로그인">구글 로그인</a></li>
+            <li class="kakao"><a href="https://www.kakaocorp.com/page/" target="_blank" rel=“noopener noreferrer” title="카카오톡 로그인">카카오톡 로그인</a></li>
+          </ul>
+        </div>
+
+        <div class="util__join">
+          판다마켓이 처음이신가요? <a href="./signup.html">회원가입</a>
+        </div>
+      </form>
     </div>
     
     <!-- 푸터 -->
@@ -54,10 +90,10 @@
           <a href="./faq.html">FAQ</a>
         </div>
         <div class="sns__link">
-          <a href="https://www.facebook.com" class="facebook" target="_blank">페이스북</a>
-          <a href="https://x.com" class="twitter" target="_blank">트위터</a>
-          <a href="https://www.youtube.com" class="youtube" target="_blank">유튜브</a>
-          <a href="https://www.instagram.com/" class="instargram" target="_blank">인스타그램</a>
+          <a href="https://www.facebook.com" class="facebook" title="페이스북 바로가기" target="_blank" rel=“noopener noreferrer”>페이스북</a>
+          <a href="https://x.com" class="twitter" title="트위터 바로가기" target="_blank" rel=“noopener noreferrer”>트위터</a>
+          <a href="https://www.youtube.com" class="youtube" title="유튜브 바로가기" target="_blank" rel=“noopener noreferrer”>유튜브</a>
+          <a href="https://www.instagram.com/" class="instagram" title="인스타그램 바로가기" target="_blank" rel=“noopener noreferrer”>인스타그램</a>
         </div>
       </div>
     </footer>

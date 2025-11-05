@@ -1,0 +1,144 @@
+/* login.css */
+.member__section {
+  position: relative;
+  max-width: 640px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 40px;
+  margin: 60px auto 200px;
+}
+
+.member__section form {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 100%;
+}
+
+.input__box {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.input__box > div {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.input__box label {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-sm);
+}
+
+.input__box .input__feedback {
+  display: none;
+  font-size: var(--font-size-xs);
+  color: var(--error-red);
+  margin-left: 16px;
+}
+
+.password__box {
+  position: relative;
+}
+
+.password__view {
+  position: absolute;
+  top: 50%;
+  right: 24px;
+  transform: translateY(-50%);
+  display: inline-block;
+  width: 24px;
+  height: 24px;
+  border: 0;
+  background: url(../../img/icon/ico_pw_off.svg) center no-repeat;
+  cursor: pointer;
+}
+
+.password__view.on {
+  background-image: url(../../img/icon/ico_pw_on.svg);
+}
+
+.sns__login {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-weight: var(--font-weight-medium);
+  padding: 16px 23px;
+  border-radius: 10px;
+  background: #E6F2FF;
+}
+
+.sns__login ul {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.sns__login li {
+  width: 42px;
+  height: 42px;
+  font-size: 0;
+  border-radius: 100%;
+  overflow: hidden;
+}
+
+.sns__login li.google {
+  background: url(../../img/icon/ico_google.svg) center no-repeat #fff;
+}
+
+.sns__login li.kakao {
+  background: url(../../img/icon/ico_kakao.svg) center no-repeat #F5E14B;
+}
+
+.sns__login li a {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.util__join {
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-md);
+  text-align: center;
+}
+
+.util__join a {
+  color: var(--primary-100);
+  text-decoration: underline;
+}
+
+
+
+/* 미디어쿼리 */
+@media (max-width: 1920px) {
+}
+
+/* Tablet (768px이하) */
+@media (max-width: 768px) {
+  .member__section h2 {
+    height: 100px;
+  }
+  .member__section h2 img {
+    height: 100%;
+  }
+}
+
+/* Mobile (375px이하) */
+@media (max-width: 375px) {
+  .member__section {
+    width: calc(100% - 30px);
+  }
+
+  .member__section h2 {
+    height: 70px;
+  }
+}
+

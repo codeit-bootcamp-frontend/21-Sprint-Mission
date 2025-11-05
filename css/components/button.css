@@ -8,6 +8,9 @@
   line-height: var(--line-height-md);
   text-align: center;
   padding: 10px 0;
+  border: 0;
+  transition: all .5s;
+  cursor: pointer;
 }
 
 .btn:hover {
@@ -45,6 +48,12 @@
 .btn__lg {
   font-size: var(--font-size-xl);
   max-width: 357px;
+  border-radius: var(--border-radius-3xl);
+}
+
+.btn__full {
+  font-size: var(--font-size-xl);
+  max-width: 100%;
   border-radius: var(--border-radius-3xl);
 }
 

@@ -1,0 +1,21 @@
+/* input.css */
+input {
+  font-family: 'Pretendard' ,sans-serif;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: var(--line-height-base);
+  width: 100%;
+  padding: 20px;
+  border-radius: 12px;
+  border: 0;
+  background: var(--secondary-gray-100);
+  box-sizing: border-box;
+}
+
+input::placeholder {
+  color: var(--secondary-gray-400);
+}
+
+input[type="password"] {
+  padding-right: 72px;
+}
