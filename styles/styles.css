@@ -390,10 +390,10 @@ footer {
     width: 240px;
     padding: 11px 71px;
   }
-  .item1{
+  .footerCopyright{
     order: 2;
   }
-  .item2{
+  .footerGroups{
     order: 1;
   }
   .d-none{
