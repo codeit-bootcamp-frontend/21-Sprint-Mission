@@ -303,7 +303,7 @@ footer {
   .logo{
     width: 103px;
     height: 35px;
-    background-image: url(../img/text_logo.png);
+    background-image: url(../img/logo_text.png);
     flex-shrink: 0;
     background-repeat: no-repeat;
     background-size: contain;
@@ -398,5 +398,123 @@ footer {
   }
   .d-none{
     display:  inline-block;
+  }
+}
+
+
+
+/* 로그인/회원가입페이지 */
+.loginContainer{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  padding: 109px 0;
+}
+
+.loginLogo{
+  width: 396px;
+  height: 132px;
+  margin-bottom: 40px;
+}
+
+.loginContainer form {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  width: 640px;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+.formContents{
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  cursor: pointer;
+}
+
+.inputBox{
+  background-color: var(--gray-100);
+  width: 640px;
+  height: 56px;
+  border-radius: 10px;
+  padding: 16px 24px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.loginInput{
+  width: 100%;
+}
+
+.inputBox:has(input:invalid) {
+  border-color: var(--error);
+}
+
+.inputBox:has(input:valid) {
+  border-color: var(--primary-100);
+}
+
+.submitBtn{
+  background-color: var(--gray-400);
+  width: 100%;
+  height: 56px;
+  color: #fff;
+  border-radius: 9999px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.submitBtn:hover{
+  background-color: var(--primary-100);
+}
+
+.authLink{
+  color: var(--primary-100);
+  border-bottom: var(--primary-100);
+  text-decoration: underline;
+}
+
+.easyLogin{
+  background-color: #E6F2FF;
+  width: 640px;
+  height: 74px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 23px;
+  margin-bottom: 24px;
+}
+
+.easyLoginIconWrap{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.easyLoginIcon{
+  cursor: pointer;
+  width: 40px;
+  height: 40px;
+}
+@media (max-width: 375px) {
+  .loginContainer{
+  padding: 24px 16px;
+}
+  .loginLogo{
+    width: 198px;
+    height: 66px;
+  }
+
+.loginContainer form,
+  .inputBox, .easyLogin{
+    width: 343px;
   }
 }

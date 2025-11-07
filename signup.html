@@ -15,16 +15,19 @@
 </head>
 <body>
   <main>
-    <div class="container">
-      <div class="logo">
-        <a href="../sprintMission-1/index.html" class="logo">
-          <img src="./img/logo_lg.png" alt="">
-        </a>
-      </div>
-      <form action="/items" method="get">
+    <div class="loginContainer">
+      <a href="./index.html" class="loginLogo">
+        <img src="./img/logo_lg.png" alt="">
+      </a>
+      <form action="./login.html" method="get">
         <label for="email" class="formContents text-2lg-bold">이메일
           <div class="inputBox">
             <input id="email" type="email" name="email" class="loginInput text-lg-regular" placeholder="이메일을 입력해주세요" required>
+          </div>
+        </label>
+        <label for="name" class="formContents text-2lg-bold">닉네임
+          <div class="inputBox">
+            <input id="name" type="text" name="name" class="loginInput text-lg-regular" placeholder="닉네임을 입력해주세요" required>
           </div>
         </label>
         <label for="password"  class="formContents text-2lg-bold">비밀번호
@@ -33,16 +36,22 @@
             <img src="./img/password-eye-icon.png" alt="">
           </div>
         </label>
-        <button class="submitBtn formContents text-xl-semibold">로그인</button>
+        <label for="passwordCheck"  class="formContents text-2lg-bold">비밀번호
+          <div class="inputBox">
+            <input id="passwordCheck" type="password" name="passwordCheck" class="loginInput text-lg-regular" placeholder="비밀번호를 다시 한 번 입력해주세요" required>
+            <img src="./img/password-eye-icon.png" alt="">
+          </div>
+        </label>
+        <button class="submitBtn formContents text-xl-semibold">회원가입</button>
       </form>
       <div class="easyLogin">
-        <p class="easyLoginText text-lg-medium">간편 로그인하기</p>
-        <div class="easyLoginIconWrap">
-          <a  class="easyLoginIcon" href="https://www.google.com/"><img src="./img/logo-google.png" alt=""></a>
-          <a  class="easyLoginIcon" href="https://www.kakaocorp.com/page/"><img src="./img/logo-kakaotalk.png" alt=""></a>
-        </div>
+      <p class="easyLoginText text-lg-medium">간편 로그인하기</p>
+      <div class="easyLoginIconWrap">
+        <a  class="easyLoginIcon" href="https://www.google.com/"><img src="./img/logo-google.png" alt=""></a>
+        <a  class="easyLoginIcon" href="https://www.kakaocorp.com/page/"><img src="./img/logo-kakaotalk.png" alt=""></a>
       </div>
-      <p class="text-md-medium">판다마켓이 처음이신가요? <a href="./signup.html" class="authLink">회원가입</a></p>
+    </div>
+    <p class="text-md-medium">이미 회원이신가요? <a href="./login.html" class="authLink">로그인</a></p>
     </div>
   </main>
 </body>
