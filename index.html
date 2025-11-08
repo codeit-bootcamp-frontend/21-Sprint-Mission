@@ -3,8 +3,18 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <meta property="og:title" content="판다마켓" />
+    <meta property="og:url" content="https://pandamarket-man2ma2to.netlify.app" />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:description"
+      content="일상의 모든 물건을 거래해 보세요"
+    />
+    <meta property="og:image" content="images/logo/og-image.png" />
+
     <title>판다마켓</title>
-    <link rel="icon" href="images/logo/pandalogo.ico">
+    <link rel="icon" href="images/logo/panda-logo.ico">
     <link
       rel="stylesheet"
       as="style"
@@ -12,80 +22,74 @@
       href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css"
     />
     <link rel="stylesheet" href="styles/home.css">
+    <link rel="stylesheet" href="styles/global.css">
   </head>
   
   <body>
     <header>
-      <a href="index.html">
+      <a href="index.html" class="navLogoLink">
         <img 
-          src="images/logo/pandamaketlogo.png"
-          alt="판다마켓 홈" 
-          width="153" 
+          src="images/logo/pandamarket-logo.png"
+          alt="판다마켓 홈"
+          width="153"
         />
       </a>
       <a href="login.html" id="loginLinkButton" class="button">로그인</a>
     </header>
-    <main>
+    <main class="withHeader">
       <section id="hero" class="banner">
         <div class="wrapper">
           <h1>
-            일상의 모든 물건을<br>
-            거래해 보세요
+            일상의 모든 물건을<br> 거래해 보세요
           </h1>
-          <a href="items.html" class="button pill-button">구경하러 가기</a>
+          <a href="items.html" class="button pillButton">구경하러 가기</a>
         </div>
       </section>
 
       <section id="features" class="wrapper">
         <div class="feature">
           <img 
-            src="images/home/Img_home_01.png"
+            src="images/home/hot-items.png"
             alt="인기 상품"
-            width="50%" 
           />
-          <div class="feature-content">
-            <h2 class="feature-tag">Hot item</h2>  
+          <div class="featureContent">
+            <h2 class="featureTag">Hot item</h2>  
             <h1>
-              인기 상품을<br>
+              인기 상품을 <span class="breakOnDesktop"><br></span>
               확인해보세요
             </h1>
-            <p class="feature-description">
-              가장 HOT한 중고거래 물품을<br>
-              판다 마켓에서 확인해보세요
+            <p class="featureDescription">
+              가장 HOT한 중고거래 물품을<br>판다 마켓에서 확인해보세요
             </p>
           </div>
         </div>
         <div class="feature">
-          <div class="feature-content">
-            <h2 class="feature-tag">Search</h2>
-            <h1>
-              구매를 원하는<br>
-              상품을 검색하세요
+            <img 
+            src="images/home/search.png"
+            alt="검색 기능"
+            />
+            <div class="featureContent">
+              <h2 class="featureTag">Search</h2>
+              <h1>
+                구매를 원하는 <span class="breakOnDesktop"><br></span>상품을 검색하세요
               </h1>
-              <p class="feature-description">
+              <p class="featureDescription">
                 구매하고 싶은 물품은 검색해서<br>
                 쉽게 찾아보세요
               </p>
-            </div>
-            <img 
-             src="images/home/Img_home_02.png"
-             alt="검색 기능"
-             width="50%" 
-            />
-          </div>        
+            </div>  
+        </div>       
         <div class="feature">
           <img 
-             src="images/home/Img_home_03.png"
-             alt="판매 상품 등록"
-             width="50%" 
+            src="images/home/product-registration.png"
+            alt="판매 상품 등록"
           />
-          <div class="feature-content"> 
-            <h2 class="feature-tag">Register</h2>
+          <div class="featureContent"> 
+            <h2 class="featureTag">Register</h2>
             <h1>
-              판매를 원하는<br>
-              상품을 등록하세요
+              판매를 원하는 <span class="breakOnDesktop"><br></span>상품을 등록하세요
             </h1>
-            <p class="feature-description">
+            <p class="featureDescription">
               어떤 물건이든 판매하고 싶은 상품을<br>
               쉽게 등록하세요
             </p>
@@ -96,7 +100,8 @@
         <section id="bottomBanner" class="banner">
           <div class="wrapper">
             <h1>
-              믿을 수 있는<br>
+              믿을 수 있는
+              <br>
               판다마켓 중고거래
             </h1>
           </div>

@@ -1,170 +1,170 @@
-
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-a {
-  text-decoration: none;
-  color: inherit;
-}
-
-button {
-  background: none;
-  border: none;
-  outline: none;
-  box-shadow: none;
-  cursor: pointer;
-}
-
-img {
-  vertical-align: bottom;
-  overflow-clip-margin: content-box;
-  overflow: clip;
-}
-
-body {
-  color: #374151;
-  word-break: keep-all;
-  font-family: "Pretendard", sans-serif;
-}
-
-header {
-  width: 100%;
-  height: 70px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 0 200px;
-  background-color: #ffffff;
-  border-bottom: 1px solid #dfdfdf;
-}
-
-footer {
-  background-color: #111827;
-  color: #9ca3af;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 32px 200px 108px 200px;
-  font-size: 16px;
-}
-
-#footerMenu {
-  display: flex;
-  gap: 30px;
-  color: #e5e7eb;
-}
-
-#socialMedia {
-  display: flex;
-  gap: 12px;
-}
-
-.wrapper {
-  max-width: 1200px;
-  margin: 0 auto;
-  width: 100%;
-}
-
-h1 {
-  font-size: 40px;
-  font-weight: 700;
-  line-height: 56px;
-  letter-spacing: 0.02em;
-}
-
-.button {
-  background-color: #3692ff;
-  color: #ffffff;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.button:hover {
-  background-color: #1967d6;
-}
-
-.button:focus {
-  background-color: #1251aa;
-}
-
-.button:disabled {
-  background-color: #9ca3af;
-  cursor: default;
-  pointer-events: none;
-}
-
-.pill-button {
-  font-size: 20px;
-  font-weight: 700;
-  border-radius: 999px;
-  padding: 16px 124px;
-}
-
+/* 모바일 */
 
 .banner {
   background-color: #cfe5ff;
-  height: 540px;
-  display: flex;
-  align-items: center;
+  height: 60vh;
+  text-align: center;
   background-repeat: no-repeat;
-  background-position: 80% bottom;
-  background-size: 55%;
+  background-position: bottom;
+  background-size: 130%;
 }
 
 #hero {
-  background-image: url("../images/home/Img_home_top.png");
+  background-image: url("../images/home/banner-hero.png");
 }
 
-#features {
-  padding-bottom: 138px;
+.banner h1 {
+  font-weight: 700;
+  font-size: 32px;
+  line-height: 44.8px;
+  padding-top: 48px;
+  padding-bottom: 18px;
 }
 
 #bottomBanner {
-  background-image: url("../images/home/Img_home_bottom.png");
+  background-image: url("../images/home/bottom-banner.png");
 }
 
 #loginLinkButton {
   font-size: 16px;
   font-weight: 600;
   border-radius: 8px;
-  padding: 11.5px 23px;
+  padding: 14.5px 43px;
 }
 
-.banner .pill-button {
-  margin-top: 32px;
+#features {
+  padding-top: 51px;
 }
 
 .feature {
-  padding: 138px 0;
-  display: flex;
-  align-items: center;
-  gap: 5%;
+  margin-bottom: 64px;
+}
+
+.feature img {
+  width: 100%;
+  margin-bottom: 20px;
 }
 
 .feature:nth-child(2) {
   text-align: right;
 }
 
-.feature-content {
+.featureContent {
   flex: 1;
 }
 
-.feature-tag {
-  color: #3692ff;
-  font-size: 18px;
-  line-height: 25px;
+.featureContent h2 {
+  color: var(--blue);
+  font-size: 16px;
+  line-height: 22.4px;
   font-weight: 700;
-  margin-bottom: 12px;
+  margin-bottom: 8px;
 }
 
-.feature-description {
+.featureContent h1 {
+  font-weight: 700;
   font-size: 24px;
+  line-height: 33.6px;
+}
+
+.featureDescription {
   font-weight: 500;
-  line-height: 120%;
+  font-size: 16px;
+  line-height: 19.2px;
   letter-spacing: 0.08em;
-  margin-top: 24px;
+  margin-top: 20px;
+}
+
+/* 태블릿 */
+
+@media (min-width: 768px) {
+  .banner {
+    height: 90vh;
+    background-size: 120%;
+  }
+
+  .banner h1 {
+    font-size: 40px;
+    line-height: 56px;
+    padding-top: 84px;
+    padding-bottom: 24px;
+  }
+
+  #hero h1 br {
+    display: none;
+  }
+
+  #features {
+    padding-top: 24px;
+    padding-bottom: 16px;
+  }
+
+  .featureContent h2 {
+    font-size: 18px;
+    line-height: 25.2px;
+    margin-bottom: 12px;
+  }
+
+  .featureContent h1 {
+    font-size: 32px;
+    line-height: 44.8px;
+  }
+
+  .featureDescription {
+    font-size: 18px;
+    line-height: 21.6px;
+  }
+}
+
+/* 데스크탑 */
+
+@media (min-width: 1200px) {
+  .banner {
+    text-align: left;
+    height: 540px;
+    display: flex;
+    align-items: center;
+    background-position: 80% bottom;
+    background-size: 55%;
+  }
+
+  .banner h1 {
+    padding-top: 0;
+    padding-bottom: 32px;
+  }
+
+  #hero h1 br {
+    display: inline;
+  }
+
+  #features {
+    padding: 138px 0;
+  }
+
+  .feature {
+    margin-bottom: 138px;
+    display: flex;
+    align-items: center;
+    gap: 5%;
+  }
+
+  .feature:nth-child(2) {
+    flex-direction: row-reverse;
+  }
+
+  .feature img {
+    width: 50%;
+    margin-bottom: 0;
+  }
+
+  .featureContent h1 {
+    font-size: 40px;
+    line-height: 56px;
+  }
+
+  .featureDescription {
+    font-size: 24px;
+    line-height: 28.8px;
+    margin-top: 24px;
+  }
 }

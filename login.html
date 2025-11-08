@@ -3,35 +3,86 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <meta property="og:title" content="판다마켓" />
+    <meta property="og:url" content="https://pandamarket-man2ma2to.netlify.app" />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:description"
+      content="일상의 모든 물건을 거래해 보세요"
+    />
+    <meta property="og:image" content="images/logo/og-image.png" />
+    
     <title>판다마켓 로그인 페이지</title>
-    <link rel="icon" href="images/logo/pandalogo.ico">
+    <link rel="icon" href="images/logo/panda-logo.ico">
     <link
       rel="stylesheet"
       as="style"
       crossorigin
       href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css"
     />
+   
     <link rel="stylesheet" href="styles/login-signup.css">
+    <link rel="stylesheet" href="styles/global.css">
   </head>
 
   <body>
-    <div class="login-wrapper">
-      <a href="login.html">
+    <main class="loginWrapper">
+      <a href="index.html" class="logoHomeLink" aria-label="홈으로 이동">
         <img 
-          src="images/logo/pandamaketlogo.png"
-          alt="판다마켓 홈"
-          width="396"
+          src="images/logo/pandamarket-logo.png"
+          alt="판다마켓 로고"
         />
       </a>
-        <form method="post" id="login-form">
-        <h3>이메일</h3>
-        <input type="text" placeholder="Email">
-        <h3>비밀번호</h3>
-        <input type="password" placeholder="Password">
-        <br>
-        <input type="submit" value="로그인"><br>
-        <p>판다마켓이 처음이신가요? <a href="signup.html">회원가입</a></p>
+
+      <form method="post" id="loginForm">
+        <div class="inputItem">
+          <label for="userEmail">이메일</label>
+          <input id="userEmail" name="email" type="email" placeholder="Email">
+        </div>
+        <div class="inputItem">  
+          <label for="userPw">비밀번호</label>
+          <div class="inputPw">
+            <input id="userPw" name="password" type="password" placeholder="Password">
+            <button type="button" class="pwToggleButton" aria-label="비밀번호 보기">
+              <img src="images/icons/eye-invisible.png" alt="비밀번호 숨김 상태 아이콘">
+            </button>
+          </div>
+        </div>
+        <button type="submit" class="button pillButton fullWidth">
+          로그인
+        </button>
       </form>
-    </div>
+
+        <div class="loginContainer">
+          <span class="loginText">간편 로그인하기</span>
+          <div class="loginButtons">
+            <a
+              href="https://www.google.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="구글 로그인"
+              ><img
+                src="images/social/ic_google.png"
+                alt="구글 로그인"
+                width="42"
+            /></a>
+            <a
+              href="https://www.kakaocorp.com/page/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="카카오톡 로그인"
+              ><img
+                src="images/social/ic_kakao.png"
+                alt="카카오톡 로그인"
+                width="42"
+            /></a>
+          </div>
+        </div>
+
+        <div class="authSwich">
+          판다마켓이 처음이신가요? <a href="signup.html">회원가입</a>
+        </div>
+    </main>
   </body>
 </html>

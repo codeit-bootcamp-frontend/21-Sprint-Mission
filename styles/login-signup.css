@@ -1,109 +1,135 @@
-* {
-  padding: 0;
-  margin: 0;
-  border: none;
+
+.loginWrapper{
+  padding:24px 16px;
+  max-width: 432px;
+  margin: 0 auto;
 }
 
-body {
-  font-size: 14px;
-  font-weight: 500;
-  font-family: 'Pretendard', sans-serif;
+.signupWrapper {
+  padding:24px 16px;
+  max-width: 432px;
+  margin: 0 auto;
 }
 
-
-
-img {
+.logoHomeLink {
   display: block;
-  margin: 0 auto 40px;
-}
-
-.login-wrapper{
-  display: block;
-  margin: 280px auto; 
-  width: 640px;
-  height: 520px;
-  box-sizing: border-box;
   margin-bottom: 24px;
-}
-
-.signup-wrapper {
-  display: block;
-  margin: 280px auto; 
-  margin-bottom: 280px;
-  width: 640px;
-  height: 759px;
-  box-sizing: border-box;
-  margin-bottom: 24px;
-}
-
-.login-wrapper > a {
-  margin-bottom: 20px;
-}
-
-#login-form > h3 {
-  font-size: 18px;
-  font-weight: 700;
-  color: #1F2937;
-  margin-bottom: 16px;
-}
-
-#signup-form > h3 {
-  font-size: 18px;
-  font-weight: 700;
-  color: #1F2937;
-  margin-bottom: 16px;
-}
-
-#login-form > input {
-  width: 640px;
-  height: 56px;
-  padding: 15px 22.5px;
-  box-sizing: border-box;
-  margin-bottom: 24px;
-  border-radius: 12px;
-  background-color: #f3f4f6;
-}
-
-#signup-form > input {
-  width: 100%;
-  height: 56px;
-  padding: 15px 22.5px;
-  box-sizing: border-box;
-  margin-bottom: 24px;
-  border-radius: 12px;
-  background-color: #f3f4f6;
-}
-
-#login-form > input ::placeholder {
-  color: #d2d2d2;
-  font-size: 16px;
-  font-weight: 400;
-}
-
-#signup-form > input ::placeholder {
-  color: #d2d2d2;
-  font-size: 16px;
-  font-weight: 400;
-}
-
-#login-form > input[type="submit"]{
-    color: #fff;
-    font-size: 20px;
-    background-color: #3692ff;
-    display:block ;
-    margin: 16px auto;
-    border-radius: 9999px;
-}
-
-#signup-form > input[type="submit"]{
-    color: #fff;
-    font-size: 20px;
-    background-color: #3692ff;
-    display:block ;
-    margin: 16px auto;
-    border-radius: 9999px;
-}
-
-p {
   text-align: center;
+}
+
+.logoHomeLink img {
+  width: 198px;
+}
+
+.inputItem {
+  margin-bottom: 24px;
+}
+
+.inputItem label {
+  display: block;
+  font-weight: 700;
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+
+.inputItem input {
+  padding: 16px 24px;
+  background-color: #f3f4f6;
+  border: none;
+  border-radius: 12px;
+  font-size: 16px;
+  line-height: 24px;
+  width: 100%;
+}
+
+.inputItem input::placeholder {
+  color: #9ca3af;
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.inputItem input:focus {
+  outline-color: var(--blue);
+}
+.inputPw {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.pwToggleButton {
+  position: absolute;
+  right: 24px;
+}
+
+.loginContainer {
+  background-color: #e6f2ff;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 23px;
+  margin: 24px 0;
+}
+
+.loginContainer span {
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.loginButtons {
+  display: flex;
+  gap: 16px;
+}
+
+.authSwich {
+  font-weight: 500;
+  font-size: 15px;
+  text-align: center;
+}
+
+.authSwich a {
+  color: #3182f6;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* 태블릿 */
+
+@media (min-width: 768px) {
+  .loginWrapper {
+    max-width: 640px;
+    padding: 48px 0;
+  }
+
+  .signupWrapper {
+    max-width: 640px;
+    padding: 48px 0;
+  }
+
+  .logoHomeLink {
+    margin-bottom: 40px;
+  }
+
+  .logoHomeLink img {
+    width: 396px;
+  }
+
+  .inputItem label {
+    font-size: 18px;
+    margin-bottom: 16px;
+  }
+}
+
+/* 데스크탑 */
+
+@media (min-width: 1200px) {
+  .loginWrapper {
+    padding: 60px 0;
+  }
+
+  .signupWrapper {
+    padding: 60px 0;
+  }
 }
