@@ -51,41 +51,31 @@ nav{
 /* 배너 */
 .banner {
   background-color: #CFE5FF;
+  background-repeat: no-repeat;
+  background-position: 80% bottom;
+  background-size: 55%;
+  display: flex;
+  align-items: center;
+  height: 540px;
+  margin-top: 70px;
+}
+#topBanner{
+  background-image: url(../img/home_top.png);
+}
+#bottomBanner{
+  background-image: url(../img/home_bottom.png);
 }
 
 .bannerWrap {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  min-height: 540px;
-  padding: 0 400px;
-  position: relative;
-}
-
-.bannerContents {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+  max-width: 1200px;
+  margin: 0 auto;
   width: 100%;
-
 }
 
-.bannerDesc {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: space-between;
-  color: var(--gray-700);
-  z-index: 1;
-  width: 295px;
-  white-space: nowrap;
-}
-.bannerDescBottom{
-  margin-bottom: 172px;
-}
+
 
 .bannerText {
-  margin-bottom: 10%;
+  margin-bottom: 32px;
 }
 
 .bannerBtn {
@@ -96,20 +86,12 @@ nav{
   padding: 12px 124px;
   text-align: center;
   cursor: pointer;
-  margin-bottom: 100px;
 }
 
 .bannerBtn:hover {
   background-color: var(--primary-200);
 }
 
-
-.bannerImg {
-  max-height: 100%;
-  position: absolute;
-  bottom: 0;
-  right: 400px;
-  }
 
 @media (max-width: 1555px){
     .d-none{
@@ -120,43 +102,34 @@ nav{
   }
 }
 /* 홈 */
+.home{
+  width: 100%;
+}
 .homeWrap {
   display: flex;
   align-items: center;
   justify-content: center;
-  height: 720px;
+  max-height: 720px;
+  margin: 138px 0;
 }
 
 .homeContents {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: 444px;
-  width: 988px;
   background-color: #FCFCFC;
-  padding: 0px 25px;
-}
-
-.homeImg {
-  flex: 7;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  height: 100%;
+  padding:0 25px;
 }
 
 .homeImg img {
-  width: auto;
+  width: 100%;
   height: 100%;
   object-fit: contain;
 }
 
 .homeTextWrap {
-  display: flex;
-  align-items: center;
-  justify-content: center;
   flex: 3;
-  padding: 0 40px;
+  padding: 0 60px;
   height: 100%;
 }
 
@@ -188,6 +161,7 @@ footer {
   align-items: flex-start;
   justify-content: space-between;
   padding: 32px 0px;
+
 }
 
 .contentWrap {
@@ -214,41 +188,29 @@ footer {
     padding: 10px 24px 9px;
   }
 
-  .bannerWrap {
+  .banner{
     flex-direction: column;
-    justify-content: flex-end;
+    justify-content: flex-start;
     height: 771px;
-    padding: 0;
+    background-position: bottom;
+    background-size: 100%;
   }
 
-  .bannerContents {
-    flex-direction: column;
-    justify-content: space-between;
-    height: 100%;
-  }
-
-  .bannerDesc {
+  .bannerWrap {
+    display: flex;
     align-items: center;
-    width: 100%;
     justify-content: center;
-    text-align: center;
+    flex-direction: column;
+    margin-top: 120px;
   }
 
   .bannerText {
     text-align: center;
   }
 
-  .bannerImg {
-    width: 100%;
-    margin: 0;
-    right: 0;
-    display: flex;
-    justify-content: center;
-  }
-
   .homeWrap {
-    height: 708px;
-    margin: 52px 0;
+    max-height: 1000px;
+    margin: 24px 0 54px;
   }
 
   .homeContents {
@@ -256,20 +218,25 @@ footer {
     height: 100%;
     gap: 24px;
     background-color: #fff;
-  }
 
+  }
+  .homeImg img {
+    width: 100vh;
+    object-fit: contain;
+}
   .homeTextWrap {
     justify-content: flex-start;
     width: 100%;
-    padding: 0 24px;
+    padding: 0;
+    max-width: 100vh;
   }
+
   .placeLeftColumn{
     align-items: flex-end;
   }
 
   .placeLeft{
     justify-content: flex-end;
-    width: 100%;
   }
 
   .flexReverse{
@@ -286,9 +253,6 @@ footer {
   .footerWrap {
     padding: 32px 24px 108px;
     height: 160px;
-  }
-  .bannerDesc{
-    margin-top: 201px;
   }
 }
 
@@ -309,45 +273,35 @@ footer {
     background-size: contain;
     background-position: center;
   }
-  .bannerWrap {
+
+  .banner{
     flex-direction: column;
-    justify-content: flex-end;
+    justify-content: flex-start;
     height: 540px;
-    padding: 0;
+    background-position: bottom;
+    background-size: 100%;
   }
 
-  .bannerContents {
-    flex-direction: column;
-    justify-content: space-between;
-    height: 100%;
-  }
-  .bannerDesc {
-    margin-top: 121px;
+  .bannerWrap {
+    display: flex;
     align-items: center;
-    width: 100%;
     justify-content: center;
-    text-align: center;
+    flex-direction: column;
+    margin-top: 60px;
   }
+
   .bannerText {
     text-align: center;
   }
 
-  .bannerImg {
-    width: 100%;
-    margin: 0;
-    right: 0;
-    display: flex;
-    justify-content: center;
-  }
-
   .homeWrap {
-    height: 708px;
+    max-height: 670px;
     margin: 52px 0;
   }
 
   .homeContents {
     flex-direction: column;
-    height: 100%;
+    max-height: 100%;
     gap: 24px;
     background-color: #fff;
   }
@@ -355,15 +309,16 @@ footer {
   .homeTextWrap {
     justify-content: flex-start;
     width: 100%;
-    padding: 0 24px;
+    padding: 0;
   }
+
+
   .placeLeftColumn{
     align-items: flex-end;
   }
 
   .placeLeft{
     justify-content: flex-end;
-    width: 100%;
   }
 
   .flexReverse{
@@ -379,31 +334,31 @@ footer {
   .footerWrap {
     flex-wrap: wrap;
     align-items: center;
-    justify-content: flex-start;
-    gap: 20px;
+    gap: 20px 40px;
+    padding: 0;
   }
-
-  .homeTextWrap{
-    padding: 0 15px;}
 
   .bannerBtn {
     width: 240px;
     padding: 11px 71px;
   }
-  .footerCopyright{
-    order: 2;
-  }
-  .footerGroups{
-    order: 1;
-  }
+
   .d-none{
     display:  inline-block;
   }
 }
 
+@media (max-width: 471px){
+ .footerCopyright{
+    order: 2;
+  }
+  .footerGroups{
+    order: 1;
+  }
+}
 
 
-/* 로그인/회원가입페이지 */
+/* -------------------로그인/회원가입페이지------------------- */
 .loginContainer{
   display: flex;
   align-items: center;
