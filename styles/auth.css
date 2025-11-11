@@ -1,12 +1,13 @@
+/* 모바일 */
 
-.loginWrapper{
-  padding:24px 16px;
+.loginWrapper {
+  padding: 24px 16px;
   max-width: 432px;
   margin: 0 auto;
 }
 
 .signupWrapper {
-  padding:24px 16px;
+  padding: 24px 16px;
   max-width: 432px;
   margin: 0 auto;
 }
@@ -51,6 +52,19 @@
 .inputItem input:focus {
   outline-color: var(--blue);
 }
+
+.inputItem input.error {
+  border: 1px solid #ef4444;
+  outline-color: #ef4444;
+}
+
+.inputItem .errorMessage {
+  color: #ef4444;
+  font-size: 14px;
+  margin-top: 8px;
+  display: block;
+}
+
 .inputPw {
   position: relative;
   display: flex;

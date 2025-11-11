@@ -90,7 +90,11 @@
     padding-bottom: 24px;
   }
 
-  #hero h1 br {
+  #hero h1 {
+    max-width: 100%;
+  }
+
+  #hero br {
     display: none;
   }
 
