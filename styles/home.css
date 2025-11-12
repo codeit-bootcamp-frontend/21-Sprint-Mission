@@ -13,6 +13,12 @@
   background-image: url("../images/home/banner-hero.png");
 }
 
+#hero h1 {
+  margin: 0 auto;
+  max-width: 15ch;
+  word-break: keep-all;
+}
+
 .banner h1 {
   font-weight: 700;
   font-size: 32px;
@@ -94,10 +100,6 @@
     max-width: 100%;
   }
 
-  #hero br {
-    display: none;
-  }
-
   #features {
     padding-top: 24px;
     padding-bottom: 16px;
@@ -137,8 +139,10 @@
     padding-bottom: 32px;
   }
 
-  #hero h1 br {
-    display: inline;
+  #hero h1 {
+    margin: 0;
+    max-width: 15ch;
+    word-break: keep-all;
   }
 
   #features {

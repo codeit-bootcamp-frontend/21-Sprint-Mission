@@ -143,7 +143,7 @@ function initLoginForm() {
     const isPasswordValid = validateLoginPassword();
     
     if (isEmailValid && isPasswordValid) {
-      window.location.href = '/items';
+      window.location.href = 'items.html';
     } else {
       updateSubmitButton();
     }
