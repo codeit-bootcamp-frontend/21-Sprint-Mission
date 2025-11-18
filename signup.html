@@ -19,7 +19,7 @@
       <a href="./index.html" class="loginLogo">
         <img src="./img/logo_lg.png" alt="">
       </a>
-      <form action="./login.html" method="get">
+      <form action="./login.html" method="get" data-form="signup">
         <label for="email" class="formContents text-2lg-bold">이메일
           <div class="inputBox">
             <input id="email" type="email" name="email" class="loginInput text-lg-regular" placeholder="이메일을 입력해주세요" required>
@@ -33,13 +33,13 @@
         <label for="password"  class="formContents text-2lg-bold">비밀번호
           <div class="inputBox">
             <input id="password" type="password" name="password" class="loginInput text-lg-regular" placeholder="비밀번호를 입력해주세요" required>
-            <img src="./img/password-eye-icon.png" alt="">
+            <img class="passwordEyeIcon" src="./img/password-eye-icon.png" alt="">
           </div>
         </label>
-        <label for="passwordCheck"  class="formContents text-2lg-bold">비밀번호
+        <label for="passwordCheck"  class="formContents text-2lg-bold">비밀번호 확인
           <div class="inputBox">
             <input id="passwordCheck" type="password" name="passwordCheck" class="loginInput text-lg-regular" placeholder="비밀번호를 다시 한 번 입력해주세요" required>
-            <img src="./img/password-eye-icon.png" alt="">
+            <img class="passwordEyeIcon" src="./img/password-eye-icon.png" alt="">
           </div>
         </label>
         <button class="submitBtn formContents text-xl-semibold">회원가입</button>
@@ -55,4 +55,5 @@
     </div>
   </main>
 </body>
+<script src="./index.js"></script>
 </html>

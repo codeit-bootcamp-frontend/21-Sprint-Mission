@@ -21,7 +21,7 @@
           <img src="./img/logo_lg.png" alt="">
         </a>
       </div>
-      <form action="/items" method="get">
+      <form action="/items" method="get" data-form="login">
         <label for="email" class="formContents text-2lg-bold">이메일
           <div class="inputBox">
             <input id="email" type="email" name="email" class="loginInput text-lg-regular" placeholder="이메일을 입력해주세요" required>
@@ -30,10 +30,10 @@
         <label for="password"  class="formContents text-2lg-bold">비밀번호
           <div class="inputBox">
             <input id="password" type="password" name="password" class="loginInput text-lg-regular" placeholder="비밀번호를 입력해주세요" required>
-            <img src="./img/password-eye-icon.png" alt="">
+            <img class="passwordEyeIcon" src="./img/password-eye-icon.png" alt="">
           </div>
         </label>
-        <button class="submitBtn formContents text-xl-semibold">로그인</button>
+        <button type="submit" class="submitBtn formContents text-xl-semibold">로그인</button>
       </form>
       <div class="easyLogin">
         <p class="easyLoginText text-lg-medium">간편 로그인하기</p>
@@ -46,4 +46,5 @@
     </div>
   </main>
 </body>
+<script src="./index.js"></script>
 </html>

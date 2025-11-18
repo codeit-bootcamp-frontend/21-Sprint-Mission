@@ -403,16 +403,17 @@ footer {
   justify-content: space-between;
 }
 
+.inputBoxError{
+  border: 1px solid var(--error);
+}
+
+.inputBoxErrorText{
+  color: var(--error);
+  padding-left: 16px;
+}
+
 .loginInput{
   width: 100%;
-}
-
-.inputBox:has(input:invalid) {
-  border-color: var(--error);
-}
-
-.inputBox:has(input:valid) {
-  border-color: var(--primary-100);
 }
 
 .submitBtn{
