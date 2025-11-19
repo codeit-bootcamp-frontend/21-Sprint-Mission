@@ -6,21 +6,26 @@
 
 header {
   font-family: "Pretendard", sans-serif;
-  max-width: 1920px;
-}
-body {
-  max-width: 1920px;
-  font-family: "Pretendard", sans-serif;
-  background-color: #f5f5f5;
-}
-.logo {
-  display: flex;
+  width: 100%;
   background-color: #ffffff;
   border-bottom: 1px solid #dfdfdf;
+  top: 0;
+  position: fixed;
+}
+.box {
+  height: 70px; /*헤더 높이만큼 */
+}
+body {
+  font-family: "Pretendard", sans-serif;
+  /* background-color: #f5f5f5; */
+}
+.navigation_bar {
+  display: flex;
   justify-content: space-between;
   padding: 9.5px 400px;
   height: 70px;
-  max-width: 1920px;
+  /* max-width: 1920px; */
+  width: 100%;
   margin: 0 auto; /* 중앙 정렬 */
   align-items: center;
 }
@@ -42,7 +47,7 @@ body {
 .main_banner {
   width: 100%;
   background-color: #cfe5ff;
-  min-height: 540px; /*고정높이 고정 540보다 많을 겨우 내용이 박스에서 넘침*/
+  min-height: 540px;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -53,6 +58,7 @@ body {
   display: flex;
   width: 1110px;
   height: 340px;
+  max-width: 1110px; /* 추가: 최대 너비 제한 */
 }
 
 .banner_left {
@@ -67,12 +73,6 @@ body {
   font-size: 40px;
   color: #374151;
   line-height: 140%;
-  /* width: 295px;*/
-  /* 
-  [질문] 피그마 요구사항에 width: 295px이 있으나,
-  지정된 width를 쓸 시 텍스트의 크기를 맞출 수 없었습니다.
-  이유를 모르겠습니다. 
-  */
   font-family: "Pretendard", sans-serif;
 }
 
@@ -93,13 +93,16 @@ body {
 }
 
 .main_content {
-  width: 1920px;
+  width: 100%; /* 1920px → 100% 변경 */
   height: 2160px;
   margin: 0 auto;
   background-color: #ffffff;
 }
+
 /* ========== 세션 1 ========== */
 .content_section {
+  /* max-width: 1920px; */
+  margin: 0 auto;
   display: flex;
   align-items: center;
   width: 100%;
@@ -177,14 +180,6 @@ body {
   width: 359px;
   height: 238px;
   font-size: 22px;
-  /* 
-[시도했던 방법]
-  .content_box 내부에서 .content_text_box의 width가 359px로 설정되지 않고
-  자동으로 축소되는 문제가 있었습니다.
-  .content_text_box를 .content_box 밖으로 빼내고
-  position: relative와 left: -345px를 사용했으나,
-  섹션 전체의 가운데 정렬이 깨지는 문제가 발생했습니다.
-  결국 HTML 구조를 원래대로 되돌렸습니다. */
 }
 
 .register .content_img {
@@ -197,11 +192,6 @@ body {
   font-weight: 500;
   color: #374151;
   line-height: 32px;
-
-  /* 
-  [질문] 피그마 요구사항에 font-size: 22px이 있으나,
-  지정된 width를 쓸 시 텍스트의 크기를 맞출 수 없습니다,,
-  */
 }
 
 /* ========== footer  ========== */
@@ -218,10 +208,12 @@ body {
 }
 .footer_content {
   display: flex;
-  width: 1110px;
+  width: 1110px; /* 고정 너비 유지 */
+  max-width: 1110px; /* 추가 */
   height: 397px;
   align-items: center;
   justify-content: space-between;
+  margin: 0 auto;
 }
 .footer_left {
   width: 295px;
@@ -239,6 +231,139 @@ body {
 
 .footer_bottem {
   background-color: #111827;
-  width: 1920px;
+  width: 100%;
   height: 160px;
+}
+/* ==========login page ========== */
+.login_logo_img,
+.signup_logo_img {
+  margin-bottom: 40px;
+}
+.login_content,
+.signup_content {
+  display: flex;
+  align-items: center; /*세로 중앙*/
+  justify-content: center; /*가로 중앙*/
+  flex-direction: column;
+  width: 640px;
+  height: 520px;
+  margin: 280px auto;
+}
+.login_input {
+  width: 640px;
+  height: 380px;
+  display: flex;
+  flex-direction: column;
+}
+
+.submit_button {
+  display: flex;
+  flex-direction: column;
+}
+
+.login_email,
+.login_pw,
+.signup_email,
+.signup_nickname,
+.signup_pw,
+.signup_pw_confirm {
+  font-weight: 700;
+  font-size: 18px;
+  color: #1f2937;
+  line-height: 26px;
+  padding-bottom: 16px;
+}
+.login_email_input,
+.login_pw_input,
+.login_but,
+.signup_email_input,
+.signup_nickname_input,
+.signup_pw_input,
+.signup_pw_confirm_input,
+.signup_but {
+  width: 640px;
+  height: 56px;
+  font-size: 16px;
+  font-weight: 400;
+  margin-bottom: 24px;
+  border-radius: 12px;
+  background-color: #f3f4f6;
+  padding: 16px 24px;
+  border: none;
+}
+
+.login_pw_input,
+.signup_pw_input,
+.signup_pw_confirm_input {
+  margin-top: 16px;
+}
+
+.login_v2_but,
+.signup_v2_but {
+  display: flex;
+  color: #1f2937;
+  background-color: #e6f2ff;
+  border-radius: 8px;
+  font-weight: 500;
+  font-size: 16px;
+  align-items: center; /*세로 중앙*/
+  justify-content: space-between;
+  line-height: 26px;
+  padding: 16px 23px;
+}
+.login_but,
+.signup_but {
+  border-radius: 40px;
+  background-color: #3692ff;
+  padding: 12px;
+  font-weight: 600;
+  line-height: 32px;
+  font-size: 20px;
+  color: #f3f4f6;
+  border: none;
+}
+
+.sign_up,
+.go_login {
+  display: flex;
+  align-items: center; /*세로 중앙*/
+  justify-content: center; /*가로 중앙*/
+  margin-top: 24px;
+}
+
+.signup_input_pw,
+.signup_input_pw_confirm,
+.login_input_pw {
+  position: relative;
+}
+.btn_view_hide {
+  position: absolute;
+  right: 16px;
+  top: 50%; /* 중앙 정렬 */
+  border: 0; /* 테두리 없애기 */
+  background-color: transparent; /* 배경색 투명하게 만들기 */
+  width: 24px;
+  height: 24px;
+}
+.bi {
+  font-size: 20px;
+  color: #4b5563;
+}
+
+.login_v2_link,
+.signup_v2_link {
+  text-decoration: none;
+  margin-left: 16px;
+}
+
+/* ==========signup page ========== */
+.signup_input {
+  width: 640px;
+  height: 857px;
+  display: flex;
+  flex-direction: column;
+}
+
+.btn_view_hide {
+  position: absolute;
 }
