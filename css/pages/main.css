@@ -22,7 +22,7 @@
 }
 
 .visual .desc.item1 {
-  background: url(../../img/visual_item1.png) bottom right no-repeat;
+  background: url(/img/visual_item1.png) bottom right no-repeat;
 }
 
 .visual .desc p,
@@ -90,7 +90,7 @@ main#main {
   justify-content: center;
   gap: 32px;
   margin: 0 auto;
-  background: url(../../img/fVisual.png) right bottom no-repeat;
+  background: url(/img/fVisual.png) right bottom no-repeat;
 }
 
 /* 추후 삭제예정 */
@@ -107,10 +107,10 @@ main#main {
 @media (max-width: 1920px) {
 }
 
-/* Tablet (768px이하) */
-@media (max-width: 768px) {
+/* Tablet (768px 이상 1199px 이하) */
+@media (max-width: 1199px) {
   .visual {
-    height: 80vh;
+    height: 100vh;
     max-height: 770px;
   }
 
@@ -118,7 +118,7 @@ main#main {
     justify-content: flex-start;
     align-items: center;
     text-align: center;
-    padding: 8vh 0 0;
+    padding: 11vh 0 0;
   }
 
   .visual .desc.item1 {
@@ -161,6 +161,10 @@ main#main {
     margin-bottom: 8px;
   }
 
+  .main__section .desc h2 br {
+    display: none;
+  }
+
   .main__section .desc p {
     font-size: var(--font-size-lg);
   }
@@ -171,28 +175,28 @@ main#main {
   }
 
   .foot__visual {
-    height: 80vh;
-    max-height: 920px;
+    height: 930px;
   }
 
   .foot__visual p {
     text-align: center;
+    line-height: var(--line-height-base);
     justify-content: start;
-    margin-top: 15vh;
+    margin-top: 28vh;
     background-size: 100% auto;
   }
 
 }
 
-/* Mobile (375px이하) */
-@media (max-width: 375px) {
+/* Mobile (767px이하) */
+@media (max-width: 767px) {
   .visual,
   .foot__visual {
     max-height: 540px;
   }
 
   .visual .desc {
-    padding-top: 3vh;
+    padding-top: 6vh;
   }
 
   .visual .desc.item1 {
@@ -228,6 +232,10 @@ main#main {
     line-height: var(--line-height-md);
   }
 
+  .main__section .desc h2 {
+    font-size: var(--font-size-2xl);
+  }
+
   .main__section .desc strong {
     font-size: var(--font-size-2xl);
   }
@@ -240,7 +248,7 @@ main#main {
   .foot__visual p {
     font-size: var(--font-size-3xl);
     line-height: var(--line-height-sm);
-    margin-top: 8vh;
+    margin-top: 15vh;
     background-size: 100% auto;
     background-position: center bottom;
   }

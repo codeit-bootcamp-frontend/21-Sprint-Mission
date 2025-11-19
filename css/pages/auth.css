@@ -57,12 +57,12 @@
   width: 24px;
   height: 24px;
   border: 0;
-  background: url(../../img/icon/ico_pw_off.svg) center no-repeat;
+  background: url(/img/icon/ico_pw_off.svg) center no-repeat;
   cursor: pointer;
 }
 
 .password__view.on {
-  background-image: url(../../img/icon/ico_pw_on.svg);
+  background-image: url(/img/icon/ico_pw_on.svg);
 }
 
 .sns__login {
@@ -90,11 +90,11 @@
 }
 
 .sns__login li.google {
-  background: url(../../img/icon/ico_google.svg) center no-repeat #fff;
+  background: url(/img/icon/ico_google.svg) center no-repeat #fff;
 }
 
 .sns__login li.kakao {
-  background: url(../../img/icon/ico_kakao.svg) center no-repeat #F5E14B;
+  background: url(/img/icon/ico_kakao.svg) center no-repeat #F5E14B;
 }
 
 .sns__login li a {
@@ -121,8 +121,8 @@
 @media (max-width: 1920px) {
 }
 
-/* Tablet (768px이하) */
-@media (max-width: 768px) {
+/* Tablet (768px 이상 1199px 이하) */
+@media (max-width: 1199px) {
   .member__section h2 {
     height: 100px;
   }
@@ -131,14 +131,29 @@
   }
 }
 
-/* Mobile (375px이하) */
-@media (max-width: 375px) {
+/* Mobile (767px이하) */
+@media (max-width: 767px) {
   .member__section {
-    width: calc(100% - 30px);
+    width: calc(100% - 32px);
+    margin-top: 24px;
   }
 
   .member__section h2 {
     height: 70px;
+  }
+
+  .member__section form {
+    max-width: 400px;
+    gap: 16px;
+  }
+
+  .input__box > div {
+    gap: 8px;
+  }
+
+  .input__box label{
+    font-size: var(--font-size-md);
+    font-weight: var(--font-weight-bold);
   }
 }
 

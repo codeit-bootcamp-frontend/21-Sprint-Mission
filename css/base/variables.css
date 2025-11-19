@@ -25,14 +25,14 @@
 
   /* 폰트 크기 */
   --font-size-base:            1rem;
-  --font-size-xs:              calc(var(--font-size-base) * 0.75);
-  --font-size-sm:              calc(var(--font-size-base) * 0.813);
-  --font-size-md:              calc(var(--font-size-base) * 0.875);
-  --font-size-lg:              calc(var(--font-size-base) * 1.125);
-  --font-size-xl:              calc(var(--font-size-base) * 1.25);
-  --font-size-2xl:             calc(var(--font-size-base) * 1.5);
-  --font-size-3xl:             calc(var(--font-size-base) * 2);
-  --font-size-5xl:             calc(var(--font-size-base) * 2.5);
+  --font-size-xs:              calc(var(--font-size-base) * 0.75);   /* 12px */
+  --font-size-sm:              calc(var(--font-size-base) * 0.813);  /* 13px */
+  --font-size-md:              calc(var(--font-size-base) * 0.875);  /* 14px */
+  --font-size-lg:              calc(var(--font-size-base) * 1.125);  /* 18px */
+  --font-size-xl:              calc(var(--font-size-base) * 1.25);   /* 20px */
+  --font-size-2xl:             calc(var(--font-size-base) * 1.5);    /* 24px */
+  --font-size-3xl:             calc(var(--font-size-base) * 2);      /* 32px */
+  --font-size-5xl:             calc(var(--font-size-base) * 2.5);    /* 40px */
 
   /* 폰트 행간 높이 */
   --line-height-xs:            1.3;

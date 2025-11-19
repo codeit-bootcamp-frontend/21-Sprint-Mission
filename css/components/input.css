@@ -19,3 +19,9 @@ input::placeholder {
 input[type="password"] {
   padding-right: 72px;
 }
+
+@media (max-width: 767px) {
+  input {
+    padding: 15px 24px;
+  }
+}

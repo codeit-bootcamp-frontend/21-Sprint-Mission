@@ -23,8 +23,10 @@
 
 .btn:disabled,
 .btn.disabled {
+  color: var(--color-white);
   background: var(--secondary-gray-400);
   pointer-events: none;
+  cursor: not-allowed;
 }
 
 .btn__xs {
@@ -62,17 +64,23 @@
   background: var(--primary-100);
 }
 
+.btn__secondary {
+  color: var(--color-white);
+  background: var(--secondary-gray-400);
+}
+
 .btn__outline__primary {
   color: var(--primary-100);
   border: 1px solid var(--primary-100);
   background: var(--color-white);
 }
 
-/* Mobile (375px이하) */
-@media (max-width: 375px) {
+/* Mobile (767px이하) */
+@media (max-width: 767px) {
   .btn__lg {
     font-size: var(--font-size-lg);
     max-width: 240px;
+    padding: 8px 0;
     border-radius: var(--border-radius-3xl);
   }
 }
