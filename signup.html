@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>판다마켓 회원가입</title>
+    <link rel="stylesheet" href="style.css" />
+    <!-- Pretendard CDN (font) -->
+    <link
+      rel="stylesheet"
+      as="style"
+      crossorigin
+      href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    />
+  </head>
+  <body>
+    <div class="signup_content">
+      <a href="index.html">
+        <img
+          class="signup_logo_img"
+          src="images/login_panda_logo.png"
+          alt="판다마켓 홈으로 이동(판다마켓 로고)"
+        />
+      </a>
+
+      <div class="signup_input">
+        <!-- 이메일 -->
+        <label for="signup_email" class="signup_email">이메일</label>
+        <input id="signup_email" type="email" class="signup_email_input" />
+
+        <!-- 닉네임 -->
+        <label for="signup_nickname" class="signup_nickname">닉네임</label>
+        <input
+          id="signup_nickname"
+          type="text"
+          class="signup_nickname_input"
+          placeholder="판다"
+        />
+
+        <!-- 비밀번호 -->
+        <div class="signup_input_pw">
+          <label for="signup_password" class="signup_pw">비밀번호</label>
+          <input id="signup_password" type="password" class="signup_pw_input" />
+          <button
+            type="button"
+            class="btn_view_hide"
+            id="pw_hide"
+            aria-label="비밀번호 숨김 버튼"
+          >
+            <i class="bi bi-eye-slash" id="signup_eyeicon"></i>
+          </button>
+        </div>
+
+        <!-- 비밀번호 확인 -->
+        <div class="signup_input_pw_confirm">
+          <label for="signup_password_confirm" class="signup_pw_confirm"
+            >비밀번호 확인</label
+          >
+          <input
+            id="signup_password_confirm"
+            type="text"
+            class="signup_pw_confirm_input"
+          />
+          <button
+            type="button"
+            class="btn_view_hide"
+            id="pw_confirm_hide"
+            aria-label="비밀번호 확인 보임"
+          >
+            <i class="bi bi-eye" id="confirm_eyeicon"></i>
+          </button>
+        </div>
+
+        <!-- 회원가입 버튼 -->
+        <div class="submit_button">
+          <input
+            type="button"
+            id="signup"
+            class="signup_but"
+            value="회원가입"
+          />
+        </div>
+
+        <!-- 간편 로그인하기 -->
+        <div class="signup_v2_but">
+          <p>간편 로그인하기</p>
+          <div class="signup_v2_img">
+            <a class="signup_v2_link" href="https://www.google.com">
+              <img src="images/google_login.png" alt="간편로그인 구글 버튼" />
+            </a>
+            <a class="signup_v2_link" href="https://www.kakaocorp.com/page">
+              <img src="images/kakao_login.png" alt="간편로그인 카카오 버튼" />
+            </a>
+          </div>
+        </div>
+
+        <!-- 로그인 페이지 이동 -->
+        <div class="go_login">
+          <p>
+            이미 회원이신가요?
+            <a href="login.html" class="login_text">로그인</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </body>
+  <script>
+    const pw_show_btn = document.getElementById("pw_hide");
+    // 비밀번호 눈 동작
+    pw_show_btn.addEventListener("click", () => {
+      const eye_icon = document.getElementById("signup_eyeicon");
+      const input_pw = document.getElementById("signup_password");
+
+      if (input_pw.type === "password") {
+        input_pw.type = "text";
+        eye_icon.classList.remove("bi-eye-slash");
+        eye_icon.classList.add("bi-eye");
+      } else {
+        input_pw.type = "password";
+        eye_icon.classList.remove("bi-eye");
+        eye_icon.classList.add("bi-eye-slash");
+      }
+    });
+
+    const pw_confirm_btn = document.getElementById("pw_confirm_hide");
+    // 비밀번호 확인 눈 동작
+    pw_confirm_btn.addEventListener("click", () => {
+      const eye_icon = document.getElementById("confirm_eyeicon");
+      const confirm_pw = document.getElementById("signup_password_confirm");
+
+      if (confirm_pw.type === "password") {
+        confirm_pw.type = "text";
+        eye_icon.classList.remove("bi-eye-slash");
+        eye_icon.classList.add("bi-eye");
+      } else {
+        confirm_pw.type = "password";
+        eye_icon.classList.remove("bi-eye");
+        eye_icon.classList.add("bi-eye-slash");
+      }
+    });
+  </script>
+</html>
