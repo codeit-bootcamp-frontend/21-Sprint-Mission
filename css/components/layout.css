@@ -84,10 +84,6 @@ footer {
 
 
 
-/* 미디어쿼리 */
-@media (max-width: 1920px) {
-}
-
 /* Tablet (768px 이상 1199px 이하) */
 @media (max-width: 1199px) {
   .gnb {

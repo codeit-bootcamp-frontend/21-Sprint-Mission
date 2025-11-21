@@ -32,6 +32,11 @@
   color: var(--secondary-gray-700);
 }
 
+.visual .desc p {
+  max-width: 15ch;
+  word-break: keep-all;
+}
+
 /* 메인섹션 */
 main#main {
   display: flex;
@@ -70,8 +75,11 @@ main#main {
 }
 
 .main__section .desc h2 {
+  max-width: 11ch;
+  word-break: keep-all;
   font-size: var(--font-size-5xl);
   font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-sm);
   margin-bottom: 12px;
 }
 
@@ -103,10 +111,6 @@ main#main {
 
 
 
-/* 미디어쿼리 */
-@media (max-width: 1920px) {
-}
-
 /* Tablet (768px 이상 1199px 이하) */
 @media (max-width: 1199px) {
   .visual {
@@ -129,6 +133,10 @@ main#main {
   .visual .desc p br,
   .main__section .desc strong br {
     display: none;
+  }
+
+  .visual .desc p {
+    max-width: 100%;
   }
 
   main#main {
@@ -157,6 +165,7 @@ main#main {
   }
 
   .main__section .desc h2 {
+    max-width: 100%;
     font-size: var(--font-size-3xl);
     margin-bottom: 8px;
   }
@@ -205,6 +214,7 @@ main#main {
   }
 
   .visual .desc p {
+    max-width: 100%;
     font-size: var(--font-size-3xl);
     line-height: var(--line-height-sm);
   }
