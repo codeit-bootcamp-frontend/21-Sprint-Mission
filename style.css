@@ -24,7 +24,6 @@ body {
   justify-content: space-between;
   padding: 9.5px 400px;
   height: 70px;
-  /* max-width: 1920px; */
   width: 100%;
   margin: 0 auto; /* 중앙 정렬 */
   align-items: center;
@@ -56,9 +55,16 @@ body {
 
 .banner_content {
   display: flex;
-  width: 1110px;
+  width: 100%;
+
   height: 340px;
   max-width: 1110px; /* 추가: 최대 너비 제한 */
+}
+.main_banner_img,
+.main_footer_img {
+  max-width: 100%;
+  /* 이미지가 부모(메인 배너에벗어남)를 넘지 않도록 */
+  height: auto;
 }
 
 .banner_left {
@@ -101,7 +107,6 @@ body {
 
 /* ========== 세션 1 ========== */
 .content_section {
-  /* max-width: 1920px; */
   margin: 0 auto;
   display: flex;
   align-items: center;
@@ -172,7 +177,7 @@ body {
   margin: 0 12px 0 64px;
   /*[메모]
   css에서는 같은 속성만 덮어씌움,
-  동일한 클래스 이름인 경우적용했던 기존 속성은 유지됨 */
+  동일한 클래스 이름인 경우적용했던 기존 속성은 유지 */
 }
 
 /* ========== 세션 3  register  ========== */
@@ -208,7 +213,8 @@ body {
 }
 .footer_content {
   display: flex;
-  width: 1110px; /* 고정 너비 유지 */
+  width: 100%;
+  /* width: 1110px → 100%로 변경 */
   max-width: 1110px; /* 추가 */
   height: 397px;
   align-items: center;
@@ -234,136 +240,165 @@ body {
   width: 100%;
   height: 160px;
 }
-/* ==========login page ========== */
-.login_logo_img,
-.signup_logo_img {
-  margin-bottom: 40px;
-}
-.login_content,
-.signup_content {
-  display: flex;
-  align-items: center; /*세로 중앙*/
-  justify-content: center; /*가로 중앙*/
-  flex-direction: column;
-  width: 640px;
-  height: 520px;
-  margin: 280px auto;
-}
-.login_input {
-  width: 640px;
-  height: 380px;
-  display: flex;
-  flex-direction: column;
-}
+/*============================= Tablet: 768px 이상 ~ 1199px 이하 ==============================*/
+@media (max-width: 1199px) {
+  .content_box {
+    width: 100%;
+    max-width: 988px;
+  }
+  /*
+   * → 화면 너비가 1190px 이하일 때 적용
+   * → 1200px 미만 = Tablet + Mobile 범위
+   * → 여기서 정의한 스타일은 Tablet과 Mobile 모두에 적용
+   */
+  .navigation_bar {
+    padding: 9.5px 24px;
+    /* 
+     * 요구사항: Tablet에서 로고 왼쪽 여백 24px, 버튼 오른쪽 여백 24px 유지 
+     * padding: 9.5px(상하) 24px(좌우)
+     * 로고와 버튼의 간격이 가까워짐
+     */
+  }
+  .banner_content {
+    padding: 0 24px;
 
-.submit_button {
-  display: flex;
-  flex-direction: column;
-}
+    /* 
+     * .banner_content → 메인 배너(구경하러 가기)
+     * 좌우 여백 24px 유지 
+     */
+  }
 
-.login_email,
-.login_pw,
-.signup_email,
-.signup_nickname,
-.signup_pw,
-.signup_pw_confirm {
-  font-weight: 700;
-  font-size: 18px;
-  color: #1f2937;
-  line-height: 26px;
-  padding-bottom: 16px;
-}
-.login_email_input,
-.login_pw_input,
-.login_but,
-.signup_email_input,
-.signup_nickname_input,
-.signup_pw_input,
-.signup_pw_confirm_input,
-.signup_but {
-  width: 640px;
-  height: 56px;
-  font-size: 16px;
-  font-weight: 400;
-  margin-bottom: 24px;
-  border-radius: 12px;
-  background-color: #f3f4f6;
-  padding: 16px 24px;
-  border: none;
-}
+  .content_section {
+    padding: 0 24px;
+  }
 
-.login_pw_input,
-.signup_pw_input,
-.signup_pw_confirm_input {
-  margin-top: 16px;
+  .footer_content {
+    padding: 0 24px;
+    /* 
+     * 요구사항: 화면 줄어들면 요소 간격이 줄어듦
+     * width: 100% + space-between이 자동으로 처리
+     */
+  }
+  .banner_text {
+    font-size: 32px;
+    line-height: 140%;
+  }
 }
+/*========================================================================================== */
+/*==== Mobile: 375px 이상 ~ 767px 이하 ==== */
+@media (max-width: 767px) {
+  .navigation_bar {
+    padding: 9.5px 16px;
+  }
+  .content_box {
+    width: 100%;
+  }
+  /* 
+     * 요구사항: Mobile에서 로고 왼쪽 16px, 버튼 오른쪽 16px
+     * Tablet의 24px에서 16px로 변경
+     *
+     * flex-direction: column
+     * → 가로 배치를 세로 배치로 변경
+     * → 글씨와 컨텐츠 꼬임 
+     *
+  /* Search 섹션 - 모바일에서 순서 및 정렬 변경 */
 
-.login_v2_but,
-.signup_v2_but {
-  display: flex;
-  color: #1f2937;
-  background-color: #e6f2ff;
-  border-radius: 8px;
-  font-weight: 500;
-  font-size: 16px;
-  align-items: center; /*세로 중앙*/
-  justify-content: space-between;
-  line-height: 26px;
-  padding: 16px 23px;
-}
-.login_but,
-.signup_but {
-  border-radius: 40px;
-  background-color: #3692ff;
-  padding: 12px;
-  font-weight: 600;
-  line-height: 32px;
-  font-size: 20px;
-  color: #f3f4f6;
-  border: none;
-}
+  .main_banner {
+    min-height: auto;
+    padding-top: 120px;
+  }
 
-.sign_up,
-.go_login {
-  display: flex;
-  align-items: center; /*세로 중앙*/
-  justify-content: center; /*가로 중앙*/
-  margin-top: 24px;
-}
+  .banner_content {
+    flex-direction: column; /*세로로 변경*/
+    display: flex;
+    padding: 0 16px;
+    height: auto;
+    align-items: center;
+    padding-top: 0;
+    width: 100%;
+  }
 
-.signup_input_pw,
-.signup_input_pw_confirm,
-.login_input_pw {
-  position: relative;
-}
-.btn_view_hide {
-  position: absolute;
-  right: 16px;
-  top: 50%; /* 중앙 정렬 */
-  border: 0; /* 테두리 없애기 */
-  background-color: transparent; /* 배경색 투명하게 만들기 */
-  width: 24px;
-  height: 24px;
-}
-.bi {
-  font-size: 20px;
-  color: #4b5563;
-}
+  .banner_left {
+    align-items: center;
+    text-align: center;
+  }
 
-.login_v2_link,
-.signup_v2_link {
-  text-decoration: none;
-  margin-left: 16px;
-}
+  .main_banner_img {
+    max-width: 100%;
+  }
 
-/* ==========signup page ========== */
-.signup_input {
-  width: 640px;
-  height: 857px;
-  display: flex;
-  flex-direction: column;
-}
+  .content_section {
+    height: auto;
+    padding: 40px 16px;
+  }
 
-.btn_view_hide {
-  position: absolute;
+  .content_box {
+    width: 100%;
+    flex-direction: column;
+    /* 
+     * 모든 세션을 세로 배치로 변경
+     */
+    height: auto;
+    padding: 24px;
+  }
+
+  .content_img {
+    margin: 0 0 24px 0;
+    /* 이미지 하단에만 여백 */
+    max-width: 100%;
+    height: auto;
+  }
+
+  .content_text_box {
+    width: 100%;
+    height: auto;
+    text-align: center;
+    align-items: center;
+  }
+
+  .search .content_text_box {
+    text-align: center;
+    align-items: center;
+    margin-left: 0;
+    width: 100%;
+    margin-bottom: 24px;
+  }
+
+  .search .content_img {
+    margin: 0 0 24px 0;
+  }
+
+  /* ===== Register 섹션 Mobile ===== */
+  .register .content_text_box {
+    width: 100%;
+  }
+
+  .register .content_img {
+    margin: 0 0 24px 0;
+  }
+
+  /* ===== Footer Mobile ===== */
+  .main_footer {
+    height: auto;
+    padding: 60px 16px 0 16px;
+    margin-top: 40px;
+  }
+
+  .footer_content {
+    flex-direction: column;
+    /* 세로 배치 */
+    height: auto;
+    padding: 0 16px;
+    gap: 40px;
+  }
+
+  .footer_left {
+    width: 100%;
+    text-align: center;
+  }
+
+  .footer_text {
+    width: 100%;
+    justify-content: center;
+  }
 }

@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>판다마켓 Login</title>
-    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="auth.css" />
     <!-- Pretendard CDN (font) -->
     <link
       rel="stylesheet"
@@ -32,39 +32,49 @@
       <div class="login_input">
         <label for="login_email" class="login_email">이메일</label>
         <input id="login_email" type="email" class="login_email_input" />
+        <div id="email_error"></div>
 
         <div class="login_input_pw">
           <label for="password" class="login_pw">비밀번호</label>
-          <input id="password" type="password" class="login_pw_input" />
-          <button
-            type="button"
-            class="btn_view_hide"
-            id="pw_hide"
-            aria-label="비밀번호 숨김"
-          >
-            <i class="bi bi-eye-slash" id="eyeIcon"></i>
-            <!--눈 가림 -->
-          </button>
+          <div class="pw_input_wrapper">
+            <input id="password" type="password" class="login_pw_input" />
+            <button
+              type="button"
+              class="btn_view_hide"
+              id="pw_hide"
+              aria-label="비밀번호 숨김"
+            >
+              <i class="bi bi-eye-slash" id="eyeIcon"></i>
+              <!--눈 가림 -->
+            </button>
+          </div>
+          <div id="pw_error"></div>
+          <div class="submit_button">
+            <input
+              type="button"
+              id="login"
+              class="login_but"
+              value="로그인"
+              onclick="go_to_item()"
+            />
+          </div>
         </div>
         <!--input_pw end-->
 
-        <div class="submit_button">
-          <input type="button" id="login" class="login_but" value="로그인" />
-        </div>
         <!--간편 로그인하기-->
-        <div class="login_v2_but">
+        <div class="social_login_section">
           <p>간편 로그인하기</p>
-          <div class="login_v2_img">
-            <a class="login_v2_link" href="https://www.google.com">
+          <div class="social_login_buttons">
+            <a class="social_login_link" href="https://www.google.com">
               <img
-                class="login_v2_img"
+                class="social_login_buttons"
                 src="images/google_login.png"
                 alt="간편로그인 구글 버튼"
               />
             </a>
-            <a class="login_v2_link" href="https://www.kakaocorp.com/page">
+            <a class="social_login_link" href="https://www.kakaocorp.com/page">
               <img
-                class="login_v2_img"
+                class="social_login_buttons"
                 src="images/kakao_login.png"
                 alt="간편로그인 카카오 버튼"
               />
@@ -82,8 +92,83 @@
     </div>
   </body>
   <script>
-    const pw_hide_btn = document.getElementById("pw_hide");
+    // 현재 뷰포트 크기 가져오기
+    const viewportWidth = window.innerWidth;
+    const viewportHeight = window.innerHeight;
 
+    console.log(`화면 너비: ${viewportWidth}px`);
+    console.log(`화면 높이: ${viewportHeight}px`);
+    // ==== 변수 선언 ====
+    const pw_hide_btn = document.getElementById("pw_hide");
+    // 이메일
+    const email_input = document.getElementById("login_email");
+    console.log("email_input 변수 생성");
+    // 비밀번호
+    const pw_input = document.getElementById("password");
+    // 로그인 버튼
+    const login_btn = document.getElementById("login");
+
+    // ==== 페이지 이동 ====
+    function go_to_item() {
+      if (is_email_valid() && is_password_valid()) {
+        window.location.href = "items.html";
+      } else {
+        // 유효하지 않으면 에러 메시지 표시
+        if (!is_email_valid()) {
+          email_check();
+        }
+        if (!is_password_valid()) {
+          password_check();
+        }
+      }
+    }
+    // ==== 이메일 유효성 검사 ====
+    function is_email_valid() {
+      const email_regex = /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,4}$/i;
+      return email_regex.test(email_input.value);
+    }
+    // ==== 비밀번호 유효성 검사 ====
+    function is_password_valid() {
+      return pw_input.value.length >= 8;
+    }
+    // ==== 이메일 유효성 검사 ====
+    function email_check() {
+      const email_error = document.getElementById("email_error");
+
+      if (!is_email_valid()) {
+        email_error.innerText = "잘못된 이메일 입니다.";
+        email_input.style.marginBottom = "0"; // 기존 스타일 inputemail 제거
+        email_input.style.border = "1px solid #f74747";
+      } else {
+        email_error.innerText = ""; // 유효한 경우 에러 메시지 제거
+        email_input.style.border = "none";
+      }
+      check_all_valid(); // 버튼 상태 업데이트
+    }
+    /*
+     * == blur ==
+     * 사용자가 input 필드를 클릭해서 포커스를 받은 후
+     * 다른 곳을 클릭하거나 Tab 키를 눌러서 포커스가 벗어날 때 발생
+     */
+    email_input.addEventListener("blur", function () {
+      email_check();
+    });
+    // ==== 비밀번호 유효성  검사 pw_error ====
+    function password_check() {
+      const pw_error = document.getElementById("pw_error");
+      if (!is_password_valid()) {
+        pw_error.innerText = "비밀번호를 8자 이상 입력해주세요";
+        pw_input.style.marginBottom = "0"; // 기존 스타일 inputemail 제거
+        pw_input.style.border = "1px solid #f74747";
+      } else {
+        pw_error.innerText = "";
+        pw_input.style.border = "none";
+      }
+      check_all_valid(); // 버튼 상태 업데이트
+    }
+    pw_input.addEventListener("blur", () => {
+      password_check();
+    });
     pw_hide_btn.addEventListener("click", () => {
       const eyeIcon = document.getElementById("eyeIcon");
       const input_pw = document.getElementById("password");
@@ -98,5 +183,20 @@
         eyeIcon.classList.add("bi-eye-slash");
       }
     });
+    // ==== 버튼 활성화 체크 ====
+    function check_all_valid() {
+      const all_valid = is_email_valid() && is_password_valid();
+
+      if (all_valid) {
+        // 버튼 활성화
+        login_btn.disabled = false;
+      } else {
+        login_btn.disabled = true; // 버튼 비활성화
+      }
+      login_btn.style.opacity = all_valid ? "1" : "0.5"; // 진하게 흐리게
+      login_btn.style.cursor = all_valid ? "pointer" : "not-allowed";
+    }
+    // 초기 상태 체크
+    check_all_valid(); // 없으면 버튼이 활성화된 채로 시작됨
   </script>
 </html>

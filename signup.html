@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>판다마켓 회원가입</title>
-    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="auth.css" />
     <!-- Pretendard CDN (font) -->
     <link
       rel="stylesheet"
@@ -30,8 +30,13 @@
       <div class="signup_input">
         <!-- 이메일 -->
         <label for="signup_email" class="signup_email">이메일</label>
-        <input id="signup_email" type="email" class="signup_email_input" />
-
+        <input
+          id="signup_email"
+          type="email"
+          class="signup_email_input"
+          placeholder="example@example.com"
+        />
+        <div id="email_error"></div>
         <!-- 닉네임 -->
         <label for="signup_nickname" class="signup_nickname">닉네임</label>
         <input
@@ -40,19 +45,28 @@
           class="signup_nickname_input"
           placeholder="판다"
         />
+        <div id="nickname_error"></div>
 
         <!-- 비밀번호 -->
         <div class="signup_input_pw">
           <label for="signup_password" class="signup_pw">비밀번호</label>
-          <input id="signup_password" type="password" class="signup_pw_input" />
-          <button
-            type="button"
-            class="btn_view_hide"
-            id="pw_hide"
-            aria-label="비밀번호 숨김 버튼"
-          >
-            <i class="bi bi-eye-slash" id="signup_eyeicon"></i>
-          </button>
+          <div class="pw_input_wrapper">
+            <input
+              id="signup_password"
+              type="password"
+              class="signup_pw_input"
+            />
+
+            <button
+              type="button"
+              class="btn_view_hide"
+              id="pw_hide"
+              aria-label="비밀번호 숨김 버튼"
+            >
+              <i class="bi bi-eye-slash" id="signup_eyeicon"></i>
+            </button>
+          </div>
+          <div id="pw_error"></div>
         </div>
 
         <!-- 비밀번호 확인 -->
@@ -60,19 +74,22 @@
           <label for="signup_password_confirm" class="signup_pw_confirm"
             >비밀번호 확인</label
           >
-          <input
-            id="signup_password_confirm"
-            type="text"
-            class="signup_pw_confirm_input"
-          />
-          <button
-            type="button"
-            class="btn_view_hide"
-            id="pw_confirm_hide"
-            aria-label="비밀번호 확인 보임"
-          >
-            <i class="bi bi-eye" id="confirm_eyeicon"></i>
-          </button>
+          <div class="pw_input_wrapper">
+            <input
+              id="signup_password_confirm"
+              type="text"
+              class="signup_pw_confirm_input"
+            />
+            <button
+              type="button"
+              class="btn_view_hide"
+              id="pw_confirm_hide"
+              aria-label="비밀번호 확인 보임"
+            >
+              <i class="bi bi-eye" id="confirm_eyeicon"></i>
+            </button>
+          </div>
+          <div id="pw_check_error"></div>
         </div>
 
         <!-- 회원가입 버튼 -->
@@ -82,17 +99,18 @@
             id="signup"
             class="signup_but"
             value="회원가입"
+            onclick="go_to_login()"
           />
         </div>
 
         <!-- 간편 로그인하기 -->
-        <div class="signup_v2_but">
+        <div class="social_login_section">
           <p>간편 로그인하기</p>
-          <div class="signup_v2_img">
-            <a class="signup_v2_link" href="https://www.google.com">
+          <div class="social_login_buttons">
+            <a class="social_login_link" href="https://www.google.com">
               <img src="images/google_login.png" alt="간편로그인 구글 버튼" />
             </a>
-            <a class="signup_v2_link" href="https://www.kakaocorp.com/page">
+            <a class="social_login_link" href="https://www.kakaocorp.com/page">
               <img src="images/kakao_login.png" alt="간편로그인 카카오 버튼" />
             </a>
           </div>
@@ -109,7 +127,143 @@
     </div>
   </body>
   <script>
+    console.log(" 페이지 로드 시작");
+    // 회원가입 버튼
+    const signup_button = document.getElementById("signup");
+    // 비밀번호 숨김버튼
     const pw_show_btn = document.getElementById("pw_hide");
+    const pw_confirm_btn = document.getElementById("pw_confirm_hide");
+
+    // 이메일
+    const email_input = document.getElementById("signup_email");
+    console.log("email_input 변수 생성");
+    // 비밀번호
+    const pw_input = document.getElementById("signup_password");
+    const pw_input_confirm = document.getElementById("signup_password_confirm");
+    // 닉네임 input값
+    const input_nickname = document.getElementById("signup_nickname");
+    // 회원가입 버튼
+    const signup_btn = document.getElementById("signup");
+
+    // ==== 페이지 이동 ====
+    function go_to_login() {
+      // 버튼이 활성화되어있을 시
+      if (!signup_button.disabled) {
+        window.location.href = "login.html";
+      }
+    }
+    // ==== 이메일 유효성 검사 ====
+    function is_email_valid() {
+      const email_regex = /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,4}$/i;
+      return email_regex.test(email_input.value);
+    }
+    // ==== 닉네임 ====
+    function is_nickname_valid() {
+      return input_nickname.value.trim() !== "";
+    }
+    // ==== 비밀번호 유효성 검사 ====
+    function is_password_valid() {
+      return pw_input.value.length >= 8;
+    }
+    // ==== 비밀번호 동일한지 체크  ====
+    function is_password_match_valid() {
+      return (
+        pw_input.value === pw_input_confirm.value &&
+        pw_input_confirm.value !== ""
+      );
+    }
+
+    // ==== 이메일 유효성 검사 ====
+    function email_check() {
+      const email_error = document.getElementById("email_error");
+
+      if (!is_email_valid()) {
+        email_error.innerText = "잘못된 이메일 입니다.";
+        email_input.style.marginBottom = "0"; // 기존 스타일 inputemail 제거
+        email_input.style.border = "1px solid #f74747";
+      } else {
+        email_error.innerText = ""; // 유효한 경우 에러 메시지 제거
+        email_input.style.border = "none";
+      }
+      check_all_valid(); // 버튼 상태 업데이트
+    }
+    /*
+     * == blur ==
+     * 사용자가 input 필드를 클릭해서 포커스를 받은 후
+     * 다른 곳을 클릭하거나 Tab 키를 눌러서 포커스가 벗어날 때 발생
+     */
+    email_input.addEventListener("blur", function () {
+      email_check();
+    });
+    // ==== 닉네임 체크 ====
+
+    function nickname_error_check() {
+      const nickname_error = document.getElementById("nickname_error");
+
+      if (!is_nickname_valid()) {
+        nickname_error.innerText = "닉네임을 입력해주세요.";
+        input_nickname.style.marginBottom = "0"; // 기존 스타일 inputemail 제거
+        input_nickname.style.border = "1px solid #f74747";
+      } else {
+        nickname_error.innerText = "";
+        input_nickname.style.border = "none";
+      }
+      check_all_valid(); // 버튼 상태 업데이트
+    }
+    input_nickname.addEventListener("blur", () => {
+      nickname_error_check();
+    });
+    // ==== 비밀번호 유효성  검사 pw_error ====
+    function password_check() {
+      const pw_error = document.getElementById("pw_error");
+      if (!is_password_valid()) {
+        pw_error.innerText = "비밀번호를 8자 이상 입력해주세요";
+        pw_input.style.marginBottom = "0"; // 기존 스타일 inputemail 제거
+        pw_input.style.border = "1px solid #f74747";
+      } else {
+        pw_error.innerText = "";
+        pw_input.style.border = "none";
+      }
+      check_all_valid(); // 버튼 상태 업데이트
+    }
+    pw_input.addEventListener("blur", () => {
+      password_check();
+    });
+    // ==== 비밀번호 동일 체크 ====
+    function password_check_confirm() {
+      const pw_error = document.getElementById("pw_check_error");
+      if (!is_password_match_valid()) {
+        pw_error.innerText = "비밀번호가 일치하지 않습니다";
+        pw_input_confirm.style.marginBottom = "0"; // 기존 스타일 inputemail 제거
+        pw_input_confirm.style.border = "1px solid #f74747";
+      } else {
+        pw_error.innerText = "";
+        pw_input_confirm.style.border = "none";
+      }
+      check_all_valid(); // 버튼 상태 업데이트
+    }
+    pw_input_confirm.addEventListener("blur", () => {
+      password_check_confirm();
+    });
+
+    // ==== 버튼 활성화 체크 ====
+    function check_all_valid() {
+      const all_valid =
+        is_email_valid() &&
+        is_nickname_valid() &&
+        is_password_valid() &&
+        is_password_match_valid();
+
+      if (all_valid) {
+        // 버튼 활성화
+        signup_button.disabled = false;
+      } else {
+        signup_button.disabled = true; // 버튼 비활성화
+      }
+      signup_button.style.opacity = all_valid ? "1" : "0.5"; // 진하게 흐리게
+      signup_button.style.cursor = all_valid ? "pointer" : "not-allowed";
+    }
+
     // 비밀번호 눈 동작
     pw_show_btn.addEventListener("click", () => {
       const eye_icon = document.getElementById("signup_eyeicon");
@@ -126,7 +280,6 @@
       }
     });
 
-    const pw_confirm_btn = document.getElementById("pw_confirm_hide");
     // 비밀번호 확인 눈 동작
     pw_confirm_btn.addEventListener("click", () => {
       const eye_icon = document.getElementById("confirm_eyeicon");
@@ -142,5 +295,7 @@
         eye_icon.classList.add("bi-eye-slash");
       }
     });
+    // 초기 상태 체크
+    check_all_valid(); //없으면 버튼이 활성화된 채로 시작됨
   </script>
 </html>
