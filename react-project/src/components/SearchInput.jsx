@@ -5,8 +5,8 @@ function SearchInput({ placeholder, inputName, onChange }) {
     <label
       htmlFor={inputName}
       className="
-      pl-4 py-2 pr:4
-      lg:pr-27
+      pl-4 py-2 pr-8
+      md:pr-27
       rounded-xl
       text-lg-regular
       bg-gray-100

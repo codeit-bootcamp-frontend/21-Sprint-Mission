@@ -1,17 +1,35 @@
-import { useState } from "react";
+import { useState, useRef, useEffect } from "react";
 import TriangleIcon from "../assets/icons/triangle-reverse.svg?react";
 
 function DropDown({ options, currentLabel, onSelect }) {
-  const [isOpen, setIsOpen] = useState(false);
-
   const DropDownStyle =
     "text-gray-800 rounded-xl text-lg-regular border border-gray-200";
+  const [isOpen, setIsOpen] = useState(false);
+  const dropDownRef = useRef(null);
+
+  const handleDropdown = () => {
+    setIsOpen((prev) => !prev);
+  };
+
+  useEffect(() => {
+    const handleClickOutside = (e) => {
+      if (
+        isOpen &&
+        dropDownRef.current &&
+        !dropDownRef.current.contains(e.target)
+      ) {
+        setIsOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, [isOpen]);
 
   return (
-    <div className="relative">
+    <div className="relative" ref={dropDownRef}>
       <div
         className={`${DropDownStyle} w-32 px-5 py-2 flex items-center justify-between cursor-pointer`}
-        onClick={() => setIsOpen(!isOpen)}
+        onClick={handleDropdown}
       >
         {currentLabel}
         <TriangleIcon />

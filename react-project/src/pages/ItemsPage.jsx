@@ -4,6 +4,13 @@ import ListHeader from "../components/ListHeader";
 import ItemsList from "../components/ItemsList";
 import Pagination from "../components/Pagination";
 
+const getPageSize = () => {
+  const width = window.innerWidth;
+  if (width >= 1024) return 10;
+  if (width >= 768) return 6;
+  return 4;
+};
+
 function ItemsPage() {
   const [bestProducts, setBestProducts] = useState([]);
   const [AllProducts, setAllProducts] = useState([]);
@@ -11,9 +18,24 @@ function ItemsPage() {
   const [sort, setSort] = useState("recent");
   const [currentPage, setCurrentPage] = useState(1);
   const [totalCount, setTotalCount] = useState(0);
+  const [pageSize, setPageSize] = useState(getPageSize);
 
-  const pageSize = 10;
   const totalPages = Math.ceil(totalCount / pageSize) || 1;
+
+  useEffect(() => {
+    const handleResize = () => {
+      const newSize = getPageSize();
+      setPageSize((prev) => {
+        if (prev !== newSize) {
+          setCurrentPage(1);
+        }
+        return newSize;
+      });
+    };
+
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
+  }, []);
 
   // 데이터 불러오기
   useEffect(() => {
@@ -48,7 +70,7 @@ function ItemsPage() {
       .catch((error) => {
         (console.error("오류 발생"), error);
       });
-  }, [currentPage, keyword, sort]);
+  }, [currentPage, keyword, sort, pageSize]);
 
   return (
     <div className="max-w-300 mx-auto pt-6">

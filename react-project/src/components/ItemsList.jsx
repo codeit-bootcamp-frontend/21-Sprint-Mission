@@ -1,7 +1,7 @@
 function ItemsList({ items, cols, ...props }) {
   const gridCols = {
-    bestItems: "grid-cols-4", // 베스트 상품용
-    allItems: "grid-cols-5", // 전체 상품용
+    bestItems: "grid-cols-1 md:grid-cols-2 lg:grid-cols-4", // 베스트 상품용
+    allItems: "grid-cols-2 md:grid-cols-3 lg:grid-cols-5", // 전체 상품용
   };
   return (
     <div

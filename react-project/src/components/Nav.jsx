@@ -1,14 +1,20 @@
 import { NavLink } from "react-router-dom";
 import logoImg from "../assets/logo.png";
+import smallLogoImage from "../assets/favicon.png";
 import profileImg from "../assets/profile.png";
 
 function Nav() {
   const linkStyle = "cursor-pointer py-5 px-4 text-2lg-bold";
   return (
     <nav className="flex items-center justify-between px-4 md:px-6 lg:px-50 border-b border-gray-20">
-      <div className="flex items-center gap-8">
+      <div className="flex items-center gap-2 md:gap-8">
         <NavLink to="/">
-          <img src={logoImg} alt="판다마켓로고" />
+          <img src={logoImg} alt="판다마켓로고" className="hidden md:block" />
+          <img
+            src={smallLogoImage}
+            alt="판다마켓로고"
+            className="block md:hidden"
+          />
         </NavLink>
         <div className="flex items-center">
           <NavLink

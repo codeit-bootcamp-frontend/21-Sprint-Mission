@@ -34,7 +34,7 @@ function ListHeader({
         {showRegister && (
           <Button onClick={handleClick}>
             <span className="hidden md:inline">상품 등록하기</span>
-            <span className="md:hidden">상품 등록</span>
+            <span className="md:hidden">+</span>
           </Button>
         )}
         {showSort && (
