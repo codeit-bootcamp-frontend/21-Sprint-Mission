@@ -1,10 +1,14 @@
-import { NavLink } from "react-router-dom";
+import { NavLink, useLocation } from "react-router-dom";
 import logoImg from "../assets/logo.png";
 import smallLogoImage from "../assets/favicon.png";
 import profileImg from "../assets/profile.png";
 
 function Nav() {
+  const location = useLocation();
   const linkStyle = "cursor-pointer py-5 px-4 text-2lg-bold";
+  const isItemsActive =
+    location.pathname === "/items" || location.pathname === "/additem";
+
   return (
     <nav className="flex items-center justify-between px-4 md:px-6 lg:px-50 border-b border-gray-20">
       <div className="flex items-center gap-2 md:gap-8">
@@ -27,9 +31,7 @@ function Nav() {
           </NavLink>
           <NavLink
             to="/items"
-            className={({ isActive }) =>
-              `${linkStyle} ${isActive ? "text-primary-100" : "text-gray-600"}`
-            }
+            className={`${linkStyle} ${isItemsActive ? "text-primary-100" : "text-gray-600"}`}
           >
             중고마켓
           </NavLink>
