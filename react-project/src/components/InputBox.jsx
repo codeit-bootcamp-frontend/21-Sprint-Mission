@@ -9,6 +9,7 @@ function InputBox({
   value,
   onBlur,
   isError = false,
+  ariaLabel,
 }) {
   return (
     <label
@@ -35,6 +36,7 @@ function InputBox({
       <input
         type="text"
         id={inputId}
+        aria-label={ariaLabel}
         placeholder={placeholder}
         className="outline-none bg-transparent w-full"
         value={value}

@@ -13,7 +13,7 @@ const getPageSize = () => {
 
 function ItemsPage() {
   const [bestProducts, setBestProducts] = useState([]);
-  const [AllProducts, setAllProducts] = useState([]);
+  const [allProducts, setAllProducts] = useState([]);
   const [keyword, setKeyword] = useState("");
   const [sort, setSort] = useState("recent");
   const [currentPage, setCurrentPage] = useState(1);
@@ -21,6 +21,8 @@ function ItemsPage() {
   const [pageSize, setPageSize] = useState(getPageSize);
 
   const totalPages = Math.ceil(totalCount / pageSize) || 1;
+
+  const API_BASE = "https://panda-market-api.vercel.app";
 
   useEffect(() => {
     const handleResize = () => {
@@ -40,7 +42,7 @@ function ItemsPage() {
   // 데이터 불러오기
   useEffect(() => {
     axios
-      .get("https://panda-market-api.vercel.app/products", {
+      .get(`${API_BASE}/products`, {
         params: {
           page: 1,
           pageSize: 4,
@@ -55,7 +57,7 @@ function ItemsPage() {
 
   useEffect(() => {
     axios
-      .get("https://panda-market-api.vercel.app/products", {
+      .get(`${API_BASE}/products`, {
         params: {
           page: currentPage,
           pageSize,
@@ -81,10 +83,11 @@ function ItemsPage() {
       {/* 전체 상품 */}
       <ListHeader
         listName="전체 상품"
+        ariaLabel="상품 검색"
         showSearch={true}
         showRegister={true}
         showSort={true}
-        onSearchChange={setKeyword}
+        onSearchChange={(value) => setKeyword(value)}
         btnName="상품 등록하기"
         btnNameMobile="+"
         sort={sort}
@@ -93,7 +96,7 @@ function ItemsPage() {
           setCurrentPage(1);
         }}
       />
-      <ItemsList items={AllProducts} className="mb-11" cols={"allItems"} />
+      <ItemsList items={allProducts} className="mb-11" cols={"allItems"} />
       <Pagination
         currentPage={currentPage}
         totalPages={totalPages}

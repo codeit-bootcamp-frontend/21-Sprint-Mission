@@ -2,7 +2,14 @@ import InputBox from "./InputBox";
 import Button from "./Button";
 import DropDown from "./DropDown";
 import { useNavigate } from "react-router-dom";
+import useDebounce from "../hooks/useDebounce";
 import MagnifyIcon from "../assets/icons/magnify.svg?react";
+import { useEffect, useState } from "react";
+
+const SORT_OPTIONS = [
+  { label: "최신순", value: "recent" },
+  { label: "좋아요순", value: "favorite" },
+];
 
 function ListHeader({
   listName,
@@ -16,13 +23,16 @@ function ListHeader({
   btnNameMobile,
   isSubmit = false,
   disabled = false,
+  ariaLabel,
 }) {
-  const SORT_OPTIONS = [
-    { label: "최신순", value: "recent" },
-    { label: "좋아요순", value: "favorite" },
-  ];
   const navigate = useNavigate();
   const currentLabel = SORT_OPTIONS.find((opt) => opt.value === sort)?.label;
+  const [search, setSearch] = useState("");
+  const debouncedSearch = useDebounce(search, 300);
+
+  useEffect(() => {
+    if (onSearchChange) onSearchChange(debouncedSearch);
+  }, [debouncedSearch, onSearchChange]);
 
   return (
     <div className="flex items-center justify-between mb-6 px-4 md:px-6 lg:px-0">
@@ -30,12 +40,14 @@ function ListHeader({
       <div className="flex items-center gap-3">
         {showSearch && (
           <InputBox
-            onChange={onSearchChange}
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
             placeholder="검색할 상품을 입력해주세요"
             inputId="searchInput"
             showIcon
             Icon={<MagnifyIcon className="text-gray-400" />}
             className="py-2 pl-4 pr-8 md:pr-27"
+            aria-label={ariaLabel}
           />
         )}
         {showRegister && (
