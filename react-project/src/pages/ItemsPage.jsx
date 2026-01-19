@@ -3,6 +3,7 @@ import axios from "axios";
 import ListHeader from "../components/ListHeader";
 import ItemsList from "../components/ItemsList";
 import Pagination from "../components/Pagination";
+import ItemsListSkeleton from "../components/ItemsListSkeleton";
 
 const getPageSize = () => {
   const width = window.innerWidth;
@@ -19,6 +20,8 @@ function ItemsPage() {
   const [currentPage, setCurrentPage] = useState(1);
   const [totalCount, setTotalCount] = useState(0);
   const [pageSize, setPageSize] = useState(getPageSize);
+  const [isBestLoading, setIsBestLoading] = useState(true);
+  const [isAllLoading, setIsAllLoading] = useState(true);
 
   const totalPages = Math.ceil(totalCount / pageSize) || 1;
 
@@ -41,6 +44,7 @@ function ItemsPage() {
 
   // 데이터 불러오기
   useEffect(() => {
+    setIsAllLoading(true);
     axios
       .get(`${API_BASE}/products`, {
         params: {
@@ -52,10 +56,12 @@ function ItemsPage() {
       .then((res) => setBestProducts(res.data.list))
       .catch((error) => {
         (console.error("오류 발생"), error);
-      });
+      })
+      .finally(() => setIsBestLoading(false));
   }, []);
 
   useEffect(() => {
+    setIsAllLoading(true);
     axios
       .get(`${API_BASE}/products`, {
         params: {
@@ -71,14 +77,19 @@ function ItemsPage() {
       })
       .catch((error) => {
         (console.error("오류 발생"), error);
-      });
+      })
+      .finally(() => setIsAllLoading(false));
   }, [currentPage, keyword, sort, pageSize]);
 
   return (
     <div className="max-w-300 mx-auto pt-6">
       {/* 베스트 상품 */}
       <ListHeader listName="베스트 상품" />
-      <ItemsList items={bestProducts} className="mb-10" cols={"bestItems"} />
+      {isBestLoading ? (
+        <ItemsListSkeleton cols="bestItems" count={4} className="mb-10" />
+      ) : (
+        <ItemsList items={bestProducts} className="mb-10" cols={"bestItems"} />
+      )}
 
       {/* 전체 상품 */}
       <ListHeader
@@ -96,7 +107,15 @@ function ItemsPage() {
           setCurrentPage(1);
         }}
       />
-      <ItemsList items={allProducts} className="mb-11" cols={"allItems"} />
+      {isAllLoading ? (
+        <ItemsListSkeleton
+          className="mb-11"
+          count={pageSize}
+          cols={"allItems"}
+        />
+      ) : (
+        <ItemsList items={allProducts} className="mb-11" cols={"allItems"} />
+      )}
       <Pagination
         currentPage={currentPage}
         totalPages={totalPages}
