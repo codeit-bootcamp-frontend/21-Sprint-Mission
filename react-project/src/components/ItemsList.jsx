@@ -6,7 +6,7 @@ function ItemsList({ items, cols, ...props }) {
   return (
     <div
       {...props}
-      className={`grid ${gridCols[cols]} grid-rows-1 gap-6 px-4 md:px-6 ${props.className || ""}`}
+      className={`grid ${gridCols[cols]} grid-rows-1 gap-6 px-4 md:px-6 lg:px-0 ${props.className || ""}`}
     >
       {items.map((product) => {
         return (

@@ -28,7 +28,7 @@ function DropDown({ options, currentLabel, onSelect }) {
   return (
     <div className="relative" ref={dropDownRef}>
       <div
-        className={`${DropDownStyle} w-32 px-5 py-2 flex items-center justify-between cursor-pointer`}
+        className={`${DropDownStyle} w-32 px-5 py-2 flex items-center justify-between cursor-pointer shrink-0`}
         onClick={handleDropdown}
       >
         {currentLabel}

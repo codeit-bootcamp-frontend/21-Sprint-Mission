@@ -1,14 +1,18 @@
-function Button({ children, onClick }) {
+function Button({ children, onClick, type = "button", disabled = false }) {
   return (
     <button
-      className="
+      type={type}
+      className={`
+      shrink-0
       cursor-pointer
       text-lg-semibold
       text-gray-10
-      bg-primary-100
       py-2 md:px-6 px-4
-      rounded-lg"
-      onClick={onClick}
+      rounded-lg
+      leading-none
+      ${disabled ? "bg-gray-400" : "bg-primary-100"}
+      `}
+      onClick={!disabled ? onClick : undefined}
     >
       {children}
     </button>

@@ -85,6 +85,8 @@ function ItemsPage() {
         showRegister={true}
         showSort={true}
         onSearchChange={setKeyword}
+        btnName="상품 등록하기"
+        btnNameMobile="+"
         sort={sort}
         onSortChange={(newSort) => {
           setSort(newSort);
