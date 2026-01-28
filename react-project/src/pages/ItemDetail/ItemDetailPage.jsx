@@ -1,13 +1,13 @@
-import axios from "axios";
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
+import { getProductDetail } from "@/api/product.api";
+import { getComments, createComment } from "@/api/comment.api";
 import ProductSection from "./components/ProductSection";
 import InquiryForm from "./components/InquiryForm";
 import CommentItem from "./components/commentItem";
 import ReturnIcon from "@/assets/icons/return.svg?react";
 
 function ItemDetailPage() {
-  const API_BASE = "https://panda-market-api.vercel.app";
   const { productId } = useParams();
   const [product, setProduct] = useState(null);
   const [badges, setBadges] = useState([]);
@@ -20,18 +20,17 @@ function ItemDetailPage() {
   const [editContent, setEditContent] = useState("");
 
   useEffect(() => {
-    async function fetchProduct() {
-      try {
-        const res = await axios.get(`${API_BASE}/products/${productId}`);
+    if (!productId) return;
+    getProductDetail(productId)
+      .then((res) => {
         setProduct(res.data);
         setBadges(res.data.tags);
         setIsFavorite(res.data.isFavorite);
         setFavoriteCount(res.data.favoriteCount);
-      } catch (error) {
+      })
+      .catch((error) => {
         console.log("상품 상세 조회 실패", error);
-      }
-    }
-    if (productId) fetchProduct();
+      });
   }, [productId]);
 
   const handleToggleFavorite = () => {
@@ -45,20 +44,11 @@ function ItemDetailPage() {
   };
 
   useEffect(() => {
-    async function fetchComments() {
-      if (!productId) return;
+    if (!productId) return;
 
-      try {
-        const res = await axios.get(
-          `${API_BASE}/products/${productId}/comments`,
-          { params: { limit: 10 } },
-        );
-        setComments(res.data.list);
-      } catch (error) {
-        console.error("댓글 조회 실패", error);
-      }
-    }
-    fetchComments();
+    getComments(productId)
+      .then((res) => setComments(res.data.list))
+      .catch((error) => console.console.error("댓글 조회 실패", error));
   }, [productId]);
 
   useEffect(() => {
@@ -74,16 +64,10 @@ function ItemDetailPage() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-
     if (inquiry.trim() === "") return;
 
     try {
-      const res = await axios.post(
-        `${API_BASE}/articles/${productId}/comments`,
-        {
-          content: inquiry,
-        },
-      );
+      const res = await createComment(productId, inquiry);
       setInquiry("");
       setComments((prev) => [res.data, ...prev]);
     } catch (error) {
