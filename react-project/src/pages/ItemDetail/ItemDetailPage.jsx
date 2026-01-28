@@ -4,8 +4,10 @@ import { getProductDetail } from "@/api/product.api";
 import { getComments, createComment } from "@/api/comment.api";
 import ProductSection from "./components/ProductSection";
 import InquiryForm from "./components/InquiryForm";
-import CommentItem from "./components/commentItem";
+import CommentItem from "./components/CommentItem";
 import ReturnIcon from "@/assets/icons/return.svg?react";
+import ProductSkeleton from "./components/ProductSkeleton";
+import CommentItemSkeleton from "./components/CommentItemSkeleton";
 
 function ItemDetailPage() {
   const { productId } = useParams();
@@ -18,6 +20,8 @@ function ItemDetailPage() {
   const [inquiry, setInquiry] = useState("");
   const [editingCommentId, setEditingCommentId] = useState(null);
   const [editContent, setEditContent] = useState("");
+  const [isProductLoading, setIsProductLoading] = useState(true);
+  const [isCommentsLoading, setIsCommentsLoading] = useState(true);
 
   useEffect(() => {
     if (!productId) return;
@@ -30,6 +34,9 @@ function ItemDetailPage() {
       })
       .catch((error) => {
         console.log("상품 상세 조회 실패", error);
+      })
+      .finally(() => {
+        setIsProductLoading(false);
       });
   }, [productId]);
 
@@ -48,7 +55,10 @@ function ItemDetailPage() {
 
     getComments(productId)
       .then((res) => setComments(res.data.list))
-      .catch((error) => console.console.error("댓글 조회 실패", error));
+      .catch((error) => console.console.error("댓글 조회 실패", error))
+      .finally(() => {
+        setIsCommentsLoading(false);
+      });
   }, [productId]);
 
   useEffect(() => {
@@ -91,40 +101,47 @@ function ItemDetailPage() {
 
   return (
     <div className="max-w-300 mx-auto pt-6 mb-17">
-      <ProductSection
-        product={product}
-        badges={badges}
-        isFavorite={isFavorite}
-        favoriteCount={favoriteCount}
-        onToggleFavorite={handleToggleFavorite}
-      />
+      {isProductLoading ? (
+        <ProductSkeleton />
+      ) : (
+        <ProductSection
+          product={product}
+          badges={badges}
+          isFavorite={isFavorite}
+          favoriteCount={favoriteCount}
+          onToggleFavorite={handleToggleFavorite}
+        />
+      )}
       <InquiryForm
         value={inquiry}
         onChange={(e) => setInquiry(e.target.value)}
         onSubmit={handleSubmit}
         disabled={inquiry.trim() === ""}
       />
-
-      {comments.map((comment) => (
-        <CommentItem
-          key={comment.id}
-          comment={comment}
-          isEditing={editingCommentId === comment.id}
-          editContent={editContent}
-          kebabOpen={kebabOpen === comment.id}
-          onChangeEdit={(e) => setEditContent(e.target.value)}
-          onCancelEdit={() => {
-            setEditContent("");
-            setEditingCommentId(null);
-          }}
-          onCompleteEdit={() => alert("수정 권한이 없습니다.")}
-          onToggleKebab={(e) => {
-            e.stopPropagation();
-            setKebabOpen((prev) => (prev === comment.id ? null : comment.id));
-          }}
-          onSelectOption={(option) => handleOptionClick(option, comment)}
-        />
-      ))}
+      {isCommentsLoading ? (
+        <CommentItemSkeleton />
+      ) : (
+        comments.map((comment) => (
+          <CommentItem
+            key={comment.id}
+            comment={comment}
+            isEditing={editingCommentId === comment.id}
+            editContent={editContent}
+            kebabOpen={kebabOpen === comment.id}
+            onChangeEdit={(e) => setEditContent(e.target.value)}
+            onCancelEdit={() => {
+              setEditContent("");
+              setEditingCommentId(null);
+            }}
+            onCompleteEdit={() => alert("수정 권한이 없습니다.")}
+            onToggleKebab={(e) => {
+              e.stopPropagation();
+              setKebabOpen((prev) => (prev === comment.id ? null : comment.id));
+            }}
+            onSelectOption={(option) => handleOptionClick(option, comment)}
+          />
+        ))
+      )}
       <Link to="/items" className="flex justify-center mt-16">
         <button
           className="

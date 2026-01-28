@@ -41,8 +41,6 @@ function ItemsPage() {
     window.addEventListener("resize", handleResize);
     return () => window.removeEventListener("resize", handleResize);
   }, []);
-
-  // 데이터 불러오기
   useEffect(() => {
     axios
       .get(`${API_BASE}/products`, {
@@ -82,7 +80,6 @@ function ItemsPage() {
 
   return (
     <div className="max-w-300 mx-auto pt-6">
-      {/* 베스트 상품 */}
       <ListHeader listName="베스트 상품" />
       {isBestLoading ? (
         <ItemsListSkeleton cols="bestItems" count={4} className="mb-10" />
@@ -90,7 +87,6 @@ function ItemsPage() {
         <ItemsList items={bestProducts} className="mb-10" cols={"bestItems"} />
       )}
 
-      {/* 전체 상품 */}
       <ListHeader
         listName="전체 상품"
         ariaLabel="상품 검색"
