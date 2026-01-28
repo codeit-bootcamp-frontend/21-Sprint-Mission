@@ -44,7 +44,6 @@ function ItemsPage() {
 
   // 데이터 불러오기
   useEffect(() => {
-    setIsAllLoading(true);
     axios
       .get(`${API_BASE}/products`, {
         params: {

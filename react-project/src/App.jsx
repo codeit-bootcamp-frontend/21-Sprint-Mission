@@ -2,6 +2,7 @@ import { Routes, Route } from "react-router-dom";
 import Nav from "./components/Nav";
 import ItemsPage from "./pages/ItemsPage";
 import AddItemPage from "./pages/AddITemPage";
+import ItemDetailPage from "./pages/ItemDetailPage";
 
 function App() {
   return (
@@ -12,6 +13,7 @@ function App() {
         <Route path="/community" element={<div>자유게시판</div>} />
         <Route path="/items" element={<ItemsPage />} />
         <Route path="/additem" element={<AddItemPage />} />
+        <Route path="/items/:productId" element={<ItemDetailPage />} />
       </Routes>
     </>
   );
