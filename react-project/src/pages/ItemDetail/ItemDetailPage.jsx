@@ -1,0 +1,161 @@
+import axios from "axios";
+import { useEffect, useState } from "react";
+import { Link, useParams } from "react-router-dom";
+import ProductSection from "./components/ProductSection";
+import InquiryForm from "./components/InquiryForm";
+import CommentItem from "./components/commentItem";
+import ReturnIcon from "@/assets/icons/return.svg?react";
+
+function ItemDetailPage() {
+  const API_BASE = "https://panda-market-api.vercel.app";
+  const { productId } = useParams();
+  const [product, setProduct] = useState(null);
+  const [badges, setBadges] = useState([]);
+  const [isFavorite, setIsFavorite] = useState(false);
+  const [favoriteCount, setFavoriteCount] = useState(0);
+  const [comments, setComments] = useState([]);
+  const [kebabOpen, setKebabOpen] = useState(null);
+  const [inquiry, setInquiry] = useState("");
+  const [editingCommentId, setEditingCommentId] = useState(null);
+  const [editContent, setEditContent] = useState("");
+
+  useEffect(() => {
+    async function fetchProduct() {
+      try {
+        const res = await axios.get(`${API_BASE}/products/${productId}`);
+        setProduct(res.data);
+        setBadges(res.data.tags);
+        setIsFavorite(res.data.isFavorite);
+        setFavoriteCount(res.data.favoriteCount);
+      } catch (error) {
+        console.log("상품 상세 조회 실패", error);
+      }
+    }
+    if (productId) fetchProduct();
+  }, [productId]);
+
+  const handleToggleFavorite = () => {
+    if (isFavorite) {
+      setIsFavorite(false);
+      setFavoriteCount((prev) => prev - 1);
+    } else {
+      setIsFavorite(true);
+      setFavoriteCount((prev) => prev + 1);
+    }
+  };
+
+  useEffect(() => {
+    async function fetchComments() {
+      if (!productId) return;
+
+      try {
+        const res = await axios.get(
+          `${API_BASE}/products/${productId}/comments`,
+          { params: { limit: 10 } },
+        );
+        setComments(res.data.list);
+      } catch (error) {
+        console.error("댓글 조회 실패", error);
+      }
+    }
+    fetchComments();
+  }, [productId]);
+
+  useEffect(() => {
+    const handleClickOutside = () => {
+      if (kebabOpen !== null) {
+        setKebabOpen(null);
+      }
+    };
+
+    document.addEventListener("click", handleClickOutside);
+    return () => document.removeEventListener("click", handleClickOutside);
+  }, [kebabOpen]);
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+
+    if (inquiry.trim() === "") return;
+
+    try {
+      const res = await axios.post(
+        `${API_BASE}/articles/${productId}/comments`,
+        {
+          content: inquiry,
+        },
+      );
+      setInquiry("");
+      setComments((prev) => [res.data, ...prev]);
+    } catch (error) {
+      console.error("댓글 등록 실패", error);
+      alert("로그인을 해주세요.");
+    }
+  };
+
+  const handleOptionClick = (option, comment) => {
+    if (option === "editInquiry") {
+      setEditingCommentId(comment.id);
+      setEditContent(comment.content);
+      setKebabOpen(null);
+    }
+
+    if (option === "deleteInquiry") {
+      alert("삭제 권한이 없습니다.");
+      setKebabOpen(null);
+    }
+  };
+
+  return (
+    <div className="max-w-300 mx-auto pt-6 mb-17">
+      <ProductSection
+        product={product}
+        badges={badges}
+        isFavorite={isFavorite}
+        favoriteCount={favoriteCount}
+        onToggleFavorite={handleToggleFavorite}
+      />
+      <InquiryForm
+        value={inquiry}
+        onChange={(e) => setInquiry(e.target.value)}
+        onSubmit={handleSubmit}
+        disabled={inquiry.trim() === ""}
+      />
+
+      {comments.map((comment) => (
+        <CommentItem
+          key={comment.id}
+          comment={comment}
+          isEditing={editingCommentId === comment.id}
+          editContent={editContent}
+          kebabOpen={kebabOpen === comment.id}
+          onChangeEdit={(e) => setEditContent(e.target.value)}
+          onCancelEdit={() => {
+            setEditContent("");
+            setEditingCommentId(null);
+          }}
+          onCompleteEdit={() => alert("수정 권한이 없습니다.")}
+          onToggleKebab={(e) => {
+            e.stopPropagation();
+            setKebabOpen((prev) => (prev === comment.id ? null : comment.id));
+          }}
+          onSelectOption={(option) => handleOptionClick(option, comment)}
+        />
+      ))}
+      <Link to="/items" className="flex justify-center mt-16">
+        <button
+          className="
+        bg-primary-100
+        text-gray-10
+        rounded-full
+        px-10 py-2 gap-2
+        flex items-center
+        cursor-pointer"
+        >
+          <span>목록으로 돌아가기</span> <ReturnIcon />
+        </button>
+      </Link>
+    </div>
+  );
+}
+
+export default ItemDetailPage;

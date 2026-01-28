@@ -2,7 +2,7 @@ import { Routes, Route } from "react-router-dom";
 import Nav from "./components/Nav";
 import ItemsPage from "./pages/ItemsPage";
 import AddItemPage from "./pages/AddITemPage";
-import ItemDetailPage from "./pages/ItemDetailPage";
+import ItemDetailPage from "./pages/ItemDetail/ItemDetailPage";
 
 function App() {
   return (
