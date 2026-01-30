@@ -1,8 +1,8 @@
 import axiosInstance from "./axiosInstance";
 
-export const getComments = (productId, limit = 10) => {
+export const getComments = (productId, limit = 10, cursor = null) => {
   return axiosInstance.get(`/products/${productId}/comments`, {
-    params: { limit },
+    params: { limit, cursor },
   });
 };
 

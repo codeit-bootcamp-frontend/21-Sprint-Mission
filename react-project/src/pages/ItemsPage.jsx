@@ -58,6 +58,7 @@ function ItemsPage() {
   }, []);
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setIsAllLoading(true);
     axios
       .get(`${API_BASE}/products`, {
