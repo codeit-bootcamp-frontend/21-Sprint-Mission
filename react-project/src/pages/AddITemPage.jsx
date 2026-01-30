@@ -6,11 +6,11 @@ import Badge from "../components/Badge";
 import InputImage from "../components/InputImage";
 import PlusIcon from "../assets/icons/plus.svg?react";
 import { useState } from "react";
+const MAX_IMAGES = 1;
 
 function AddItemPage() {
   const [images, setImages] = useState([]);
   const [imageError, setImageError] = useState("");
-  const MAX_IMAGES = 1;
 
   const [badges, setBadges] = useState([]);
   const [touched, setTouched] = useState({
@@ -30,7 +30,6 @@ function AddItemPage() {
     touched.itemPrice && (itemPrice.trim() === "" || isNaN(Number(itemPrice)));
   const tagError = touched.tags && badges.length === 0;
 
-  //이미지 등록
   const handleImageChange = (e) => {
     const file = e.target.files[0];
     if (!file) return;
@@ -44,44 +43,18 @@ function AddItemPage() {
     setImageError("");
   };
 
-  //이미지 삭제
-  const handleRemoveImage = (idx) => {
-    const newImages = [...images];
-    newImages.splice(idx, 1);
-    setImages(newImages);
+  const handleRemoveImage = () => {
+    setImages([]);
     setImageError("");
   };
 
-  //아무것도 작성안하고 인풋 포커스아웃 됐을 때
-  const handleFocusOut = (fieldName) => {
+  const handleBlur = (fieldName) => {
     setTouched((prev) => ({
       ...prev,
       [fieldName]: true,
     }));
   };
 
-  //모든 조건이 충족되면 폼 제출되게
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    setTouched({
-      itemName: true,
-      itemInfo: true,
-      itemPrice: true,
-      tags: true,
-    });
-
-    if (
-      itemName.trim() === "" ||
-      itemInfo.trim() === "" ||
-      itemPrice.trim() === "" ||
-      isNaN(Number(itemPrice)) ||
-      badges.length === 0
-    ) {
-      return;
-    }
-  };
-
-  //테그입력 시 밑에 뱃지 추가
   const handleAddTag = () => {
     const value = tagInput.trim();
     if (!value) return;
@@ -95,17 +68,35 @@ function AddItemPage() {
     }));
   };
 
-  //뱃지 닫기 아이콘 누르면 삭제되게
   const handleRemoveBadge = (removeIdx) => {
     setBadges((prev) => prev.filter((_, idx) => idx !== removeIdx));
   };
 
-  const isFormValid =
-    itemName.trim() &&
-    itemInfo.trim() &&
-    itemPrice.trim() &&
-    !isNaN(Number(itemPrice)) &&
-    badges.length > 0;
+  const validateForm = () => {
+    return (
+      itemName.trim() !== "" &&
+      itemInfo.trim() !== "" &&
+      itemPrice.trim() !== "" &&
+      !isNaN(Number(itemPrice)) &&
+      badges.length > 0
+    );
+  };
+
+  const isFormValid = validateForm();
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    setTouched({
+      itemName: true,
+      itemInfo: true,
+      itemPrice: true,
+      tags: true,
+    });
+
+    if (!validateForm()) {
+      return;
+    }
+  };
 
   return (
     <div className="max-w-300 mx-auto pt-6 mb-17">
@@ -159,7 +150,7 @@ function AddItemPage() {
             className="py-6 px-4"
             value={itemName}
             onChange={(e) => setItemName(e.target.value)}
-            onBlur={() => handleFocusOut("itemName")}
+            onBlur={() => handleBlur("itemName")}
             isError={itemNameError}
           />
           {itemNameError && (
@@ -170,11 +161,11 @@ function AddItemPage() {
           <span className="text-2lg-bold mb-4">상품 소개</span>
           <InputTextarea
             placeholder="상품 소개를 입력해주세요"
-            inputId="itemName"
+            inputId="itemInfo"
             className="py-6 px-4 h-57"
             value={itemInfo}
             onChange={(e) => setItemInfo(e.target.value)}
-            onBlur={() => handleFocusOut("itemInfo")}
+            onBlur={() => handleBlur("itemInfo")}
             isError={itemInfoError}
           />
           {itemInfoError && (
@@ -189,7 +180,7 @@ function AddItemPage() {
             className="py-6 px-4"
             value={itemPrice}
             onChange={(e) => setItemPrice(e.target.value)}
-            onBlur={() => handleFocusOut("itemPrice")}
+            onBlur={() => handleBlur("itemPrice")}
             isError={itemPriceError}
           />
           {itemPriceError && (
@@ -214,10 +205,10 @@ function AddItemPage() {
                 handleAddTag();
               }
             }}
-            onBlur={() => handleFocusOut("tags")}
+            onBlur={() => handleBlur("tags")}
           />
           {tagError && (
-            <span className="text-error mt-2">태그을 설정해주세요</span>
+            <span className="text-error mt-2">태그를 설정해주세요</span>
           )}
           <div className="flex items-center gap-3 mt-4 flex-wrap">
             {badges.map((badge, idx) => (

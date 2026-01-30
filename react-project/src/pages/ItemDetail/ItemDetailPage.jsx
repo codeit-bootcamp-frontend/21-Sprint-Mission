@@ -5,9 +5,10 @@ import { getComments, createComment } from "@/api/comment.api";
 import ProductSection from "./components/ProductSection";
 import InquiryForm from "./components/InquiryForm";
 import CommentItem from "./components/CommentItem";
-import ReturnIcon from "@/assets/icons/return.svg?react";
-import ProductSkeleton from "./components/ProductSkeleton";
 import CommentItemSkeleton from "./components/CommentItemSkeleton";
+import ProductSkeleton from "./components/ProductSkeleton";
+import CommentEmptyImg from "@/assets/inquiryEmpty.png";
+import ReturnIcon from "@/assets/icons/return.svg?react";
 
 function ItemDetailPage() {
   const { productId } = useParams();
@@ -118,9 +119,17 @@ function ItemDetailPage() {
         onSubmit={handleSubmit}
         disabled={inquiry.trim() === ""}
       />
-      {isCommentsLoading ? (
-        <CommentItemSkeleton />
-      ) : (
+      {isCommentsLoading && <CommentItemSkeleton />}
+      {!isCommentsLoading && comments.length === 0 && (
+        <div className="flex flex-col items-center justify-center gap-6">
+          <img src={CommentEmptyImg} alt="no inquiry" className="w-70" />
+          <span className="text-gray-400 text-lg-regular">
+            문의 내용이 없습니다.
+          </span>
+        </div>
+      )}
+
+      {!isCommentsLoading &&
         comments.map((comment) => (
           <CommentItem
             key={comment.id}
@@ -140,8 +149,7 @@ function ItemDetailPage() {
             }}
             onSelectOption={(option) => handleOptionClick(option, comment)}
           />
-        ))
-      )}
+        ))}
       <Link to="/items" className="flex justify-center mt-16">
         <button
           className="
